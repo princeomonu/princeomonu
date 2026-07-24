@@ -1,1 +1,15 @@
 @import "tailwindcss";
+
+.turnstile-shell {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.turnstile-shell .cf-turnstile,
+.turnstile-shell .cf-turnstile > div,
+.turnstile-shell iframe {
+  display: block;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}

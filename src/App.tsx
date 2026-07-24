@@ -1,52 +1,141 @@
 import React, { useState } from 'react';
 import {
-  ArrowRight, Mail, Menu, X, CheckCircle, Layers, ChevronRight,
+  ArrowRight, Mail, Menu, X, CheckCircle, Layers,
   Server, Database, Shield, Github, Linkedin,
   Youtube, MapPin, Play, BookOpen
 } from 'lucide-react';
 
-const STRUCTURE = [
-  { n: '01', t: 'Define the product', d: 'Users, guarantees, scale, and success criteria.' },
-  { n: '02', t: 'Establish principles', d: 'Non-negotiable rules that guide every later decision.' },
-  { n: '03', t: 'Define system boundaries', d: 'Facilities, ownership, data, trust, and failure lines.' },
-  { n: '04', t: 'Design critical workflows', d: 'Workflows that prove the architecture actually works.' },
-  { n: '05', t: 'Choose the stack', d: 'A decision framework — not a technology list.' },
-  { n: '06', t: 'Design the team', d: 'Mission, ownership, interfaces — and how it evolves.' },
-  { n: '07', t: 'Plan delivery stages', d: 'Architecture maturity, not arbitrary time estimates.' },
-  { n: '08', t: 'Threat and failure review', d: 'Blast radius, idempotency, rollback, and authority.' },
-  { n: '09', t: 'Cost and trade-offs', d: 'Build, maintenance, staff, lock-in, and what is deferred.' },
-];
+const EV_CHARGING_PLAYLIST_URL = 'https://www.youtube.com/playlist?list=PLGIYgfGOuJfM';
+const INITIAL_VISIBLE_EPISODES = 4;
+const EPISODE_LOAD_INCREMENT = 4;
 
-const SEASONS = [
+const ARCHITECTURE_PLAYLISTS = [
   {
-    id: 'season-1',
-    title: 'Building a Connected Device Platform',
-    status: 'In progress',
-    statusActive: true,
+    id: 'ev-charging-platform',
+    title: 'EV Charging Platform',
+    label: 'System Design Series',
+    status: 'Now playing',
+    description:
+      'Designing an EV charging platform across requirements, charger commissioning, OCPP integration, reliability, and operating boundaries.',
+    image: '/series/ev-charging-platform/playlist_thumbnail.png',
+    url: EV_CHARGING_PLAYLIST_URL,
+    focus: ['Architecture', 'Workflows', 'Reliability', 'OCPP'],
     episodes: [
-      { n: 1, t: 'What a device fleet platform actually manages', f: ['Product', 'Principles'] },
-      { n: 2, t: 'Defining lifecycle, authority, and offline guarantees', f: ['Principles'] },
-      { n: 3, t: 'Designing the fleet control plane', f: ['Boundaries', 'Facility Model'] },
-      { n: 4, t: 'Designing the device agent', f: ['Boundaries'] },
-      { n: 5, t: 'Provisioning and secure device identity', f: ['Workflows'] },
-      { n: 6, t: 'Commands, desired state, and reconciliation', f: ['Workflows'] },
-      { n: 7, t: 'Updating thousands of devices safely', f: ['Workflows'] },
-      { n: 8, t: 'Observability for intermittently connected hardware', f: ['Workflows'] },
-      { n: 9, t: 'Choosing the technology stack', f: ['Stack', 'Cost'] },
-      { n: 10, t: 'Organizing the engineering teams', f: ['Team'] },
-      { n: 11, t: 'Staging the platform from prototype to production', f: ['Delivery'] },
-      { n: 12, t: 'Architecture and security review', f: ['Threat', 'Failure'] },
-    ],
-  },
-  { id: 'season-2', title: 'Building a Secure Kiosk OS', status: 'Planned', statusActive: false, episodes: [] },
-  { id: 'season-3', title: 'Building an Edge Application Platform', status: 'Planned', statusActive: false, episodes: [] },
-  { id: 'season-4', title: 'Building a Browser-First OS', status: 'Planned', statusActive: false, episodes: [] },
+      {
+        n: 1,
+        title: 'Understanding the EV Charging Platform',
+        description: 'Business requirements, actors, system boundaries, constraints, and external systems.',
+        image: '/series/ev-charging-platform/episode1_thumbnail.png',
+        url: 'https://www.youtube.com/watch?v=M53ejCLtMdM',
+        tags: ['Requirements', 'Boundaries']
+      },
+      {
+        n: 2,
+        title: 'Installing and Onboarding a Charging Station',
+        description: 'Register a site, install an OEM charger, configure OCPP, verify the device, and publish EVSEs.',
+        image: '/series/ev-charging-platform/episode2_thumbnail.png',
+        url: 'https://www.youtube.com/watch?v=1GM0a1aIFL4',
+        tags: ['Commissioning', 'OCPP']
+      },
+      {
+        n: 3,
+        title: 'How Drivers Discover Available Chargers',
+        description: 'Find nearby stations, view connectors, check live availability, pricing, compatibility, and navigation.',
+        tags: ['Discovery', 'Availability'],
+        comingSoon: true
+      },
+      {
+        n: 4,
+        title: 'Starting a Charging Session',
+        description: 'Scan an EVSE QR code or select a charger, authenticate, choose payment, and request charging.',
+        tags: ['Sessions', 'Payment'],
+        comingSoon: true
+      },
+      {
+        n: 5,
+        title: 'Live Charging and Telemetry',
+        description: 'Trace meter values, status updates, OCPP gateway flow, telemetry storage, and live driver progress.',
+        tags: ['Telemetry', 'OCPP'],
+        comingSoon: true
+      },
+      {
+        n: 6,
+        title: 'Ending the Session and Processing Payment',
+        description: 'Handle termination, final meter readings, cost calculation, capture, receipts, and operational updates.',
+        tags: ['Billing', 'Records'],
+        comingSoon: true
+      },
+      {
+        n: 7,
+        title: 'Designing for Failures and Resilience',
+        description: 'Plan for outages, offline chargers, duplicates, payment interruptions, delayed telemetry, and reconciliation.',
+        tags: ['Reliability', 'Recovery'],
+        comingSoon: true
+      },
+      {
+        n: 8,
+        title: 'The Complete Architecture, Stack and Engineering Team',
+        description: 'Bring the gateway, services, databases, events, deployment stack, and engineering roles together.',
+        tags: ['Architecture', 'Team'],
+        comingSoon: true
+      }
+    ]
+  }
 ];
 
-const SHOW_ARCHITECTURE_SERIES = false;
-const NAV_ITEMS = SHOW_ARCHITECTURE_SERIES
-  ? ['About', 'Series', 'Experience', 'Capabilities', 'Ideas']
-  : ['About', 'Experience', 'Capabilities', 'Ideas'];
+const NAV_ITEMS = ['About', 'Series', 'Builds', 'Experience', 'Capabilities', 'Ideas'];
+
+const BUILDS = [
+  {
+    title: 'FocusLane',
+    url: 'https://focuslane.princeomonu.com/',
+    type: 'Personal build',
+    summary: 'A schedule management tool with AI assistance for planning, prioritising, and managing focused work.',
+    tags: ['Scheduling', 'AI assistance', 'Productivity']
+  },
+  {
+    title: 'Wiggly',
+    url: 'https://wiggly.princeomonu.com/',
+    type: 'Personal build',
+    summary: 'A diagram management tool for creating, organising, and working with visual system diagrams.',
+    tags: ['Diagrams', 'Knowledge work', 'Visual tools']
+  },
+  {
+    title: 'fscope',
+    url: 'https://fscope.princeomonu.com/',
+    type: 'Personal build',
+    summary: 'A local-first workflow viewer for software teams to understand codebases, workflows, stations, and implementation intent.',
+    tags: ['Codebase understanding', 'Workflows', 'CLI']
+  },
+  {
+    title: 'IssueTask',
+    url: 'https://issuetask.com',
+    type: 'Product build',
+    summary: 'A project management tool for teams to track issues, tasks, ownership, and delivery progress in one workspace.',
+    tags: ['Project management', 'Issues', 'Teams']
+  },
+  {
+    title: 'SIRz',
+    url: 'https://sirz.ai',
+    type: 'Platform build',
+    summary: 'An AI marketing infrastructure platform for brand content, automation, funnels, and campaign operations.',
+    tags: ['AI', 'Marketing', 'Automation']
+  },
+  {
+    title: 'Movara',
+    url: 'https://movara.ng',
+    type: 'Client build',
+    summary: 'A hyperlocal food delivery platform for Nigeria, connecting customers, restaurants, and riders on one real-time operating system.',
+    tags: ['Food delivery', 'Marketplace', 'Real-time']
+  },
+  {
+    title: 'PulseNet Africa',
+    url: 'https://pulsenetafrica.com',
+    type: 'Client build',
+    summary: 'A public-facing platform for a regional health network, built to communicate mission, membership, and program work.',
+    tags: ['Public health', 'Content', 'Platform']
+  }
+];
 
 // Capabilities Matrix
 const CAPABILITIES = [
@@ -77,6 +166,7 @@ const EXPERIENCES = [
   {
     role: 'Business Automation & Systems Lead',
     company: 'Premium Power Solutions Limited',
+    companyUrl: 'https://premiumpower.org/',
     period: 'Feb 2026 — Present',
     location: 'Lagos State, Nigeria · Remote',
     type: 'Full-time',
@@ -94,6 +184,7 @@ const EXPERIENCES = [
   {
     role: 'Chief Technology Officer',
     company: 'KadMap',
+    companyUrl: 'https://kadmap.com/',
     period: 'Jul 2022 — Nov 2025',
     location: 'Abuja, Federal Capital Territory, Nigeria · On-site',
     type: 'Full-time',
@@ -112,6 +203,7 @@ const EXPERIENCES = [
   {
     role: 'Product & Engineering Lead',
     company: 'La Chariz Groups',
+    companyUrl: 'https://lacharizgroup.com/',
     period: 'Aug 2024 — Jan 2025',
     type: 'Leadership',
     summary: 'Led backend and frontend teams delivering production web platforms across education, real estate, and sports management.',
@@ -129,6 +221,7 @@ const EXPERIENCES = [
   {
     role: 'Lead Software Engineering Instructor',
     company: 'Bravort Institute',
+    companyUrl: 'https://bravort.com/',
     period: 'Aug 2024 — Jan 2025',
     type: 'Teaching',
     summary:
@@ -144,8 +237,26 @@ const EXPERIENCES = [
     ]
   },
   {
+    role: 'Technical Project Manager',
+    company: 'Talstrike',
+    companyUrl: 'https://talstrike.com/',
+    period: 'Feb 2025 — Mar 2026',
+    location: 'Maryland, USA · Remote',
+    type: 'Part-time',
+    summary:
+      'Managed technical delivery for a sports opportunity platform helping athletes, players, and coaches connect with teams, scouts, and opportunities worldwide.',
+    contributions: [
+      'Coordinated project execution across team members, priorities, and delivery timelines.',
+      'Assigned tasks, clarified ownership, and tracked implementation progress across active workstreams.',
+      'Led recurring meetings to align stakeholders, surface blockers, and keep delivery moving.',
+      'Translated product and operational needs into practical tasks for the technical team.',
+      'Supported communication between product, technical, and business stakeholders.'
+    ]
+  },
+  {
     role: 'Senior Lead Software Engineer',
     company: 'Klosters Energy Services',
+    companyUrl: 'https://klostersenergy.com/',
     period: 'Sep 2020 — Nov 2022',
     location: 'Abuja, Nigeria',
     type: 'Full-time',
@@ -159,6 +270,7 @@ const EXPERIENCES = [
   {
     role: 'Software Engineer',
     company: 'Klosters Energy Services',
+    companyUrl: 'https://klostersenergy.com/',
     period: 'Feb 2018 — Sep 2020',
     type: 'Full-time',
     summary:
@@ -187,11 +299,12 @@ const EXPERIENCES = [
 // Ideas & Writing
 const IDEAS = [
   {
-    title: 'Architecture Includes the Team and Operating Model',
+    title: 'EV Charging Platform System Design Series',
     type: 'YouTube Series',
-    premise: 'Why boxes-and-arrows are incomplete, and how team topology and delivery stages belong in the architecture.',
+    premise: 'Designing an EV charging platform through requirements, workflows, OCPP, reliability, and system boundaries.',
     readTime: 'Series',
-    category: 'Architecture Beyond the Diagram'
+    category: 'Architecture Beyond the Diagram',
+    url: EV_CHARGING_PLAYLIST_URL
   },
   {
     title: 'What Is the Facility Model in Software Engineering?',
@@ -211,6 +324,11 @@ const IDEAS = [
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [visibleEpisodeCounts, setVisibleEpisodeCounts] = useState(() =>
+    Object.fromEntries(
+      ARCHITECTURE_PLAYLISTS.map((playlist) => [playlist.id, INITIAL_VISIBLE_EPISODES])
+    )
+  );
 
   // Form State
   const [formData, setFormData] = useState({
@@ -412,73 +530,176 @@ export default function App() {
         </div>
 
         {/* 4. ARCHITECTURE BEYOND THE DIAGRAM */}
-        {SHOW_ARCHITECTURE_SERIES && (
         <section id="series" className="max-w-7xl mx-auto px-6 py-24 md:py-32">
-          <div className="mb-12">
+          <div className="mb-12 max-w-3xl">
             <h2 className="text-sm font-bold text-zinc-400 uppercase tracking-widest mb-2">— Architecture Beyond the Diagram</h2>
-            <p className="text-4xl md:text-5xl font-black tracking-tighter mb-4">Designing the system, choosing the stack, structuring the team.</p>
-            <p className="text-zinc-600 text-base font-medium max-w-2xl">Each platform becomes a mini-series following the same nine-part structure. Architecture shown as contextual decision-making.</p>
+            <p className="text-4xl md:text-5xl font-black tracking-tighter mb-4">System design series.</p>
+            <p className="text-zinc-600 text-base font-medium">
+              Practical architecture playlists on real platform problems. Current releases are shown here, with room for future series as they come online.
+            </p>
           </div>
 
-          {/* Nine-part structure — collapsible */}
-          <details className="mb-12 group">
-            <summary className="text-2xl font-black tracking-tighter cursor-pointer list-none flex items-center gap-3 select-none">
-              <ChevronRight className="w-5 h-5 text-zinc-400 group-open:rotate-90 transition-transform shrink-0" />
-              The nine-part structure
-            </summary>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
-              {STRUCTURE.map((s, i) => (
-                <div key={i} className="bg-white border border-zinc-200 rounded-2xl p-5 flex gap-4 items-start">
-                  <div className="text-xl font-black font-mono text-[#A8B59E] shrink-0">{s.n}</div>
-                  <div>
-                    <h4 className="font-bold text-sm leading-tight">{s.t}</h4>
-                    <p className="text-zinc-500 text-xs mt-1">{s.d}</p>
+          <div className="space-y-10">
+            {ARCHITECTURE_PLAYLISTS.map((playlist) => (
+              <article key={playlist.id} className="bg-[#2D3328] text-white rounded-3xl overflow-hidden border border-[#3D4537] shadow-xl">
+                <div className="grid lg:grid-cols-[1.15fr_0.85fr]">
+                  <a
+                    href={playlist.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="relative block min-h-[240px] bg-[#1E221A] group"
+                    aria-label={`Watch ${playlist.title} on YouTube`}
+                  >
+                    <img
+                      src={playlist.image}
+                      alt={`${playlist.title} playlist thumbnail`}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                    />
+                    <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors"></div>
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="h-14 w-14 rounded-full bg-white text-[#2D3328] flex items-center justify-center shadow-xl">
+                        <Play className="w-6 h-6 fill-current translate-x-0.5" />
+                      </div>
+                    </div>
+                  </a>
+
+                  <div className="p-7 md:p-9 flex flex-col justify-between gap-7">
+                    <div className="space-y-5">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span className="text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border text-[#A8B59E] bg-[#4F5849]/30 border-[#4F5849]">
+                          {playlist.status}
+                        </span>
+                        <span className="text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border text-zinc-300 bg-[#1E221A] border-[#4F5849]/40">
+                          {playlist.label}
+                        </span>
+                      </div>
+                      <div>
+                        <h3 className="text-3xl md:text-4xl font-black tracking-tighter">{playlist.title}</h3>
+                        <p className="text-zinc-300 text-sm leading-relaxed mt-3">{playlist.description}</p>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {playlist.focus.map((item) => (
+                          <span key={item} className="text-xs font-bold px-3 py-2 rounded-lg bg-[#1E221A] text-zinc-200 border border-[#4F5849]/40">
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <a
+                      href={playlist.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex w-fit items-center gap-2 bg-[#78826F] hover:bg-[#8A9581] text-white font-bold text-sm px-5 py-3 rounded-full transition-colors"
+                    >
+                      Watch playlist
+                      <ArrowRight className="w-4 h-4" />
+                    </a>
                   </div>
                 </div>
-              ))}
-            </div>
-          </details>
 
-          {/* Seasons — collapsible */}
-          <div className="space-y-6">
-            {SEASONS.map((season) => (
-              <details key={season.id} className="bg-[#2D3328] text-white rounded-2xl p-6 md:p-8 border border-[#3D4537] shadow-xl group">
-                <summary className="cursor-pointer list-none flex items-center justify-between gap-4 select-none">
-                  <div className="flex items-center gap-4">
-                    <span className={`text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border ${season.statusActive ? 'text-[#A8B59E] bg-[#4F5849]/30 border-[#4F5849]' : 'text-zinc-400 bg-[#373E31] border-[#4F5849]/30'}`}>
-                      {season.status}
-                    </span>
-                    <h3 className="text-xl md:text-2xl font-black">{season.title}</h3>
-                  </div>
-                  <ChevronRight className="w-5 h-5 text-[#A8B59E] group-open:rotate-90 transition-transform shrink-0" />
-                </summary>
-
-                {season.episodes.length > 0 ? (
-                  <div className="grid sm:grid-cols-2 gap-3 mt-6">
-                    {season.episodes.map((ep) => (
-                      <div key={ep.n} className="bg-[#1E221A] border border-[#3D4537] rounded-xl p-4 flex gap-3 items-start">
-                        <div className="text-lg font-black font-mono text-[#A8B59E] shrink-0 w-7">{String(ep.n).padStart(2, '0')}</div>
-                        <div>
-                          <h4 className="font-bold text-sm leading-snug">{ep.t}</h4>
-                          <div className="flex flex-wrap gap-1 mt-1">
-                            {ep.f.map((focus, k) => (
-                              <span key={k} className="text-[10px] font-mono bg-[#2D3328] text-zinc-300 px-2 py-0.5 rounded border border-[#4F5849]/30">
-                                {focus}
-                              </span>
-                            ))}
+                <div className="bg-[#1E221A] border-t border-[#3D4537] p-4 md:p-5">
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    {playlist.episodes.slice(0, visibleEpisodeCounts[playlist.id] ?? INITIAL_VISIBLE_EPISODES).map((episode) => {
+                      const isReleased = Boolean(episode.url);
+                      const cardClassName = [
+                        'group grid grid-cols-[88px_1fr] sm:grid-cols-1 gap-3 rounded-xl p-3 border transition-colors',
+                        isReleased
+                          ? 'bg-[#2D3328] border-[#3D4537] hover:border-[#78826F]'
+                          : 'bg-[#252A21] border-[#3D4537]/80 opacity-90 cursor-default'
+                      ].join(' ');
+                      const episodeCard = (
+                        <>
+                          <div className="aspect-video rounded-lg bg-[#F4F1EA] overflow-hidden">
+                            {isReleased ? (
+                              <img
+                                src={episode.image}
+                                alt={`${episode.title} thumbnail`}
+                                loading="lazy"
+                                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                              />
+                            ) : (
+                              <div className="h-full w-full bg-[#373E31] text-[#A8B59E] flex flex-col items-center justify-center gap-2 border border-[#4F5849]/40">
+                                <BookOpen className="w-5 h-5" />
+                                <span className="text-[9px] font-black uppercase tracking-widest">Coming soon</span>
+                              </div>
+                            )}
                           </div>
+                          <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-2 text-[10px] font-black font-mono text-[#A8B59E]">
+                              <span>EP {String(episode.n).padStart(2, '0')}</span>
+                              {isReleased ? (
+                                <BookOpen className="w-3.5 h-3.5 text-zinc-500" />
+                              ) : (
+                                <span className="rounded-full border border-[#4F5849]/60 bg-[#1E221A] px-2 py-0.5 text-[8px] font-black uppercase tracking-widest text-zinc-300">
+                                  Coming soon
+                                </span>
+                              )}
+                            </div>
+                            <h4 className="text-sm font-black leading-tight mt-1">{episode.title}</h4>
+                            <p className="text-zinc-400 text-xs leading-snug mt-1 line-clamp-2">{episode.description}</p>
+                            <div className="hidden md:flex flex-wrap gap-1 mt-2">
+                              {episode.tags.map((tag) => (
+                                <span key={tag} className="text-[9px] font-bold uppercase tracking-widest bg-[#1E221A] text-zinc-300 px-2 py-0.5 rounded-full border border-[#4F5849]/40">
+                                  {tag}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        </>
+                      );
+
+                      return isReleased ? (
+                        <a
+                          key={episode.n}
+                          href={episode.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className={cardClassName}
+                        >
+                          {episodeCard}
+                        </a>
+                      ) : (
+                        <div
+                          key={episode.n}
+                          className={cardClassName}
+                          aria-label={`${episode.title} coming soon`}
+                        >
+                          {episodeCard}
                         </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
-                ) : (
-                  <p className="text-zinc-400 text-sm mt-4">Episodes to be announced.</p>
-                )}
-              </details>
+                  {(visibleEpisodeCounts[playlist.id] ?? INITIAL_VISIBLE_EPISODES) < playlist.episodes.length && (
+                    <div className="flex justify-center pt-5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setVisibleEpisodeCounts((current) => {
+                            const currentCount = current[playlist.id] ?? INITIAL_VISIBLE_EPISODES;
+                            return {
+                              ...current,
+                              [playlist.id]: Math.min(
+                                currentCount + EPISODE_LOAD_INCREMENT,
+                                playlist.episodes.length
+                              )
+                            };
+                          });
+                        }}
+                        className="inline-flex items-center gap-2 rounded-full border border-[#4F5849]/60 bg-[#2D3328] px-5 py-3 text-sm font-bold text-zinc-100 transition-colors hover:border-[#78826F] hover:bg-[#373E31]"
+                      >
+                        Load more episodes
+                        <span className="rounded-full bg-[#1E221A] px-2 py-0.5 text-[10px] font-black text-[#A8B59E]">
+                          +{playlist.episodes.length - (visibleEpisodeCounts[playlist.id] ?? INITIAL_VISIBLE_EPISODES)}
+                        </span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </article>
             ))}
           </div>
         </section>
-        )}
 
         {/* 5. HOW I WORK */}
         <section className="bg-[#2D3328] text-white py-24 md:py-32">
@@ -505,7 +726,54 @@ export default function App() {
           </div>
         </section>
 
-        {/* 6. CAPABILITIES */}
+        {/* 6. SELECTED BUILDS */}
+        <section id="builds" className="max-w-7xl mx-auto px-6 py-24 md:py-32">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-5">
+            <div className="max-w-3xl">
+              <h2 className="text-sm font-bold text-zinc-400 uppercase tracking-widest mb-2">— Selected Builds</h2>
+              <p className="text-4xl md:text-5xl font-black tracking-tighter">Apps, platforms, and client products.</p>
+            </div>
+            <p className="text-zinc-500 max-w-md text-sm font-medium">
+              Product and client builds spanning tools, platforms, marketplaces, and public-facing systems.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5">
+            {BUILDS.map((build) => (
+              <a
+                key={build.title}
+                href={build.url}
+                target="_blank"
+                rel="noreferrer"
+                className="group bg-[#F4F1EA] border border-zinc-200 p-6 rounded-2xl shadow-sm hover:shadow-md hover:border-[#78826F]/50 transition-all flex flex-col justify-between min-h-[260px]"
+              >
+                <div className="space-y-5">
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="text-[10px] font-bold uppercase tracking-widest bg-white text-[#4F5849] px-3 py-1.5 rounded-full border border-zinc-200">
+                      {build.type}
+                    </span>
+                    <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-[#4F5849] group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+                  </div>
+
+                  <div>
+                    <h3 className="text-2xl font-black tracking-tight">{build.title}</h3>
+                    <p className="text-zinc-600 text-sm leading-relaxed mt-3">{build.summary}</p>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-2 mt-8">
+                  {build.tags.map((tag) => (
+                    <span key={tag} className="text-[10px] font-bold uppercase tracking-widest bg-white/70 text-zinc-600 px-2.5 py-1 rounded border border-zinc-200">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        {/* 7. CAPABILITIES */}
         <section id="capabilities" className="max-w-7xl mx-auto px-6 py-24 md:py-32">
           <div className="mb-16">
             <h2 className="text-sm font-bold text-zinc-400 uppercase tracking-widest mb-2">— Capabilities</h2>
@@ -536,7 +804,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 7. EXPERIENCE */}
+        {/* 8. EXPERIENCE */}
         <section id="experience" className="bg-[#F4F1EA] py-24 md:py-32 border-y border-zinc-200">
           <div className="max-w-5xl mx-auto px-6">
             <div className="mb-16">
@@ -554,7 +822,20 @@ export default function App() {
                       </span>
                       <h3 className="text-3xl font-black mt-3">{exp.role}</h3>
                       {exp.company && (
-                        <p className="text-zinc-500 font-bold text-lg mt-1">{exp.company}</p>
+                        <p className="text-zinc-500 font-bold text-lg mt-1">
+                          {exp.companyUrl ? (
+                            <a
+                              href={exp.companyUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="hover:text-[#4F5849] hover:underline"
+                            >
+                              {exp.company}
+                            </a>
+                          ) : (
+                            exp.company
+                          )}
+                        </p>
                       )}
                       {exp.location && (
                         <p className="text-zinc-500 text-sm font-semibold mt-1">{exp.location}</p>
@@ -581,7 +862,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 8. ABOUT */}
+        {/* 9. ABOUT */}
         <section id="about" className="max-w-7xl mx-auto px-6 py-24 md:py-32">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="relative">
@@ -639,9 +920,20 @@ export default function App() {
                     <p className="text-zinc-500 text-xs leading-relaxed">{idea.premise}</p>
                   </div>
 
-                  <button className="inline-flex items-center gap-2 font-bold text-sm hover:underline text-[#4F5849]">
-                    {idea.type === 'YouTube Series' ? 'Watch the series' : 'Read article'} <ArrowRight className="w-4 h-4" />
-                  </button>
+                  {idea.url ? (
+                    <a
+                      href={idea.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 font-bold text-sm hover:underline text-[#4F5849]"
+                    >
+                      Watch the series <ArrowRight className="w-4 h-4" />
+                    </a>
+                  ) : (
+                    <button className="inline-flex items-center gap-2 font-bold text-sm hover:underline text-[#4F5849]">
+                      Read article <ArrowRight className="w-4 h-4" />
+                    </button>
+                  )}
                 </div>
               ))}
             </div>
@@ -714,7 +1006,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="bg-[#1E221A] border border-[#3D4537] p-8 rounded-3xl shadow-xl">
+            <div className="bg-[#1E221A] border border-[#3D4537] p-5 sm:p-8 rounded-3xl shadow-xl">
               {formSubmitted ? (
                 <div className="h-full flex flex-col items-center justify-center text-center space-y-4 py-12">
                   <div className="w-20 h-20 bg-[#4F5849]/30 rounded-full flex items-center justify-center">
@@ -725,7 +1017,7 @@ export default function App() {
                 </div>
               ) : (
                 <form onSubmit={handleFormSubmit} className="space-y-6">
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <label className="text-xs font-bold text-zinc-400 uppercase tracking-widest">Name</label>
                       <input
@@ -784,12 +1076,15 @@ export default function App() {
                     ></textarea>
                   </div>
 
-                  <div
-                    className="cf-turnstile"
-                    data-sitekey="0x4AAAAAAD7fAu8m30QSPj2Y"
-                    data-action="turnstile-spin-v2"
-                    data-theme="dark"
-                  ></div>
+                  <div className="turnstile-shell">
+                    <div
+                      className="cf-turnstile"
+                      data-sitekey="0x4AAAAAAD7fAu8m30QSPj2Y"
+                      data-action="turnstile-spin-v2"
+                      data-theme="dark"
+                      data-size="flexible"
+                    ></div>
+                  </div>
 
                   {formError && (
                     <p className="text-red-400 text-sm font-medium">{formError}</p>
