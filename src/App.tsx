@@ -10,6 +10,22 @@ const EV_CHARGING_EPISODE_1_URL = 'https://www.youtube.com/watch?v=M53ejCLtMdM';
 const INITIAL_VISIBLE_EPISODES = 4;
 const EPISODE_LOAD_INCREMENT = 4;
 
+function XBrandIcon({ className = '' }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      <path
+        fill="currentColor"
+        d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9Zm-1.3 19.4h2L6.5 3.2H4.3l13.3 17.4Z"
+      />
+    </svg>
+  );
+}
+
 const ARCHITECTURE_PLAYLISTS = [
   {
     id: 'ev-charging-platform',
@@ -712,10 +728,12 @@ function HomePage() {
               </button>
             </div>
 
-            <div className="flex items-center gap-6 mt-8 text-zinc-500">
-              <a href="https://github.com/princeomonu" target="_blank" rel="noreferrer" className="hover:text-[#4F5849] transition-colors flex items-center gap-1.5 text-sm font-bold"><Github className="w-5 h-5" /> GitHub</a>
-              <a href="https://linkedin.com/in/princeomonu" target="_blank" rel="noreferrer" className="hover:text-[#4F5849] transition-colors flex items-center gap-1.5 text-sm font-bold"><Linkedin className="w-5 h-5" /> LinkedIn</a>
-              <a href="https://www.youtube.com/@princeomonu" target="_blank" rel="noreferrer" className="hover:text-[#4F5849] transition-colors flex items-center gap-1.5 text-sm font-bold"><Youtube className="w-5 h-5" /> YouTube</a>
+            <div className="flex items-center gap-5 mt-8 text-zinc-500">
+              <a href="https://github.com/princeomonu" target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-[#4F5849] transition-colors"><Github className="w-5 h-5" /></a>
+              <a href="https://linkedin.com/in/princeomonu" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="hover:text-[#4F5849] transition-colors"><Linkedin className="w-5 h-5" /></a>
+              <a href="https://x.com/twittn_prince" target="_blank" rel="noreferrer" aria-label="X" className="hover:text-[#4F5849] transition-colors"><XBrandIcon className="w-4 h-4" /></a>
+              <a href="https://www.youtube.com/@princeomonu" target="_blank" rel="noreferrer" aria-label="YouTube" className="hover:text-[#4F5849] transition-colors"><Youtube className="w-5 h-5" /></a>
+              <a href="mailto:hello@princeomonu.com" aria-label="Email" className="hover:text-[#4F5849] transition-colors"><Mail className="w-5 h-5" /></a>
             </div>
           </div>
 
@@ -1377,12 +1395,13 @@ function HomePage() {
             &copy; {new Date().getFullYear()} princeomonu.com. All rights reserved.
           </p>
 
-          <div className="flex items-center gap-6 text-zinc-300 text-xs font-bold">
-            <a href="https://github.com/princeomonu" target="_blank" rel="noreferrer" className="hover:text-[#A8B59E] transition-colors">GitHub</a>
-            <a href="https://linkedin.com/in/princeomonu" target="_blank" rel="noreferrer" className="hover:text-[#A8B59E] transition-colors">LinkedIn</a>
-            <a href="https://www.youtube.com/@princeomonu" target="_blank" rel="noreferrer" className="hover:text-[#A8B59E] transition-colors">YouTube</a>
+          <div className="flex flex-wrap items-center justify-center gap-5 text-zinc-300 text-xs font-bold">
+            <a href="https://github.com/princeomonu" target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-[#A8B59E] transition-colors"><Github className="w-4 h-4" /></a>
+            <a href="https://linkedin.com/in/princeomonu" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="hover:text-[#A8B59E] transition-colors"><Linkedin className="w-4 h-4" /></a>
+            <a href="https://x.com/twittn_prince" target="_blank" rel="noreferrer" aria-label="X" className="hover:text-[#A8B59E] transition-colors"><XBrandIcon className="w-3.5 h-3.5" /></a>
+            <a href="https://www.youtube.com/@princeomonu" target="_blank" rel="noreferrer" aria-label="YouTube" className="hover:text-[#A8B59E] transition-colors"><Youtube className="w-4 h-4" /></a>
+            <a href="mailto:hello@princeomonu.com" aria-label="Email" className="hover:text-[#A8B59E] transition-colors"><Mail className="w-4 h-4" /></a>
             <a href="https://eg9s59jicl.ufs.sh/f/THHO6iJF1C0ZnSvLP5cQsCP8aI1E6ScoKvJ7OGi53qtk2w0u" target="_blank" rel="noreferrer" className="hover:text-[#A8B59E] transition-colors">Resume</a>
-            <a href="mailto:hello@princeomonu.com" className="hover:text-[#A8B59E] transition-colors">Email</a>
           </div>
         </div>
       </footer>
