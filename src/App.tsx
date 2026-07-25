@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 
 const EV_CHARGING_PLAYLIST_URL = 'https://www.youtube.com/playlist?list=PLGIYgfGOuJfM';
+const EV_CHARGING_EPISODE_1_URL = 'https://www.youtube.com/watch?v=M53ejCLtMdM';
 const INITIAL_VISIBLE_EPISODES = 4;
 const EPISODE_LOAD_INCREMENT = 4;
 
@@ -17,7 +18,7 @@ const ARCHITECTURE_PLAYLISTS = [
     status: 'Now playing',
     description:
       'Designing an EV charging platform across requirements, charger commissioning, OCPP integration, reliability, and operating boundaries.',
-    image: '/series/ev-charging-platform/playlist_thumbnail.png',
+    image: '/series/ev-charging-platform/playlist_thumbnail.webp',
     url: EV_CHARGING_PLAYLIST_URL,
     focus: ['Architecture', 'Workflows', 'Reliability', 'OCPP'],
     episodes: [
@@ -25,15 +26,15 @@ const ARCHITECTURE_PLAYLISTS = [
         n: 1,
         title: 'Understanding the EV Charging Platform',
         description: 'Business requirements, actors, system boundaries, constraints, and external systems.',
-        image: '/series/ev-charging-platform/episode1_thumbnail.png',
-        url: 'https://www.youtube.com/watch?v=M53ejCLtMdM',
+        image: '/series/ev-charging-platform/episode1_thumbnail.webp',
+        url: EV_CHARGING_EPISODE_1_URL,
         tags: ['Requirements', 'Boundaries']
       },
       {
         n: 2,
         title: 'Installing and Onboarding a Charging Station',
         description: 'Register a site, install an OEM charger, configure OCPP, verify the device, and publish EVSEs.',
-        image: '/series/ev-charging-platform/episode2_thumbnail.png',
+        image: '/series/ev-charging-platform/episode2_thumbnail.webp',
         url: 'https://www.youtube.com/watch?v=1GM0a1aIFL4',
         tags: ['Commissioning', 'OCPP']
       },
@@ -297,32 +298,255 @@ const EXPERIENCES = [
 ];
 
 // Ideas & Writing
+const ARTICLES = [
+  {
+    slug: 'how-to-design-an-ev-charging-platform-requirements-constraints-architecture',
+    title: 'How to Design an EV Charging Platform: Requirements, Constraints & Architecture',
+    type: 'Article',
+    readTime: '7 min read',
+    category: 'Architecture Beyond the Diagram',
+    image: '/article_thumbnail.png',
+    youtubeUrl: EV_CHARGING_EPISODE_1_URL,
+    premise:
+      'Episode 1 establishes the domain, requirements, and initial architecture for a commercial EV charging platform.',
+    intro: [
+      'Software becomes more interesting when it has to control hardware in the physical world.',
+      'That is the world I am exploring through a commercial EV charging platform.',
+      'I am designing the platform as a system-design series, following how software, physical charging equipment, cloud infrastructure and human operations come together to create a service drivers can actually use.',
+      'Each episode will focus on one part of the platform, from charger onboarding and charging sessions to payments, telemetry, reliability and production operations.',
+      'Episode 1 establishes the domain, requirements and initial architecture.'
+    ],
+    sections: [
+      {
+        heading: 'What are we designing?',
+        paragraphs: [
+          'The focus of the series is the software platform around a commercial EV charging network.',
+          'It is not about manufacturing chargers or designing the electrical hardware inside them.',
+          'The platform sits around that hardware and makes it usable.'
+        ],
+        listIntro: 'It allows:',
+        bullets: [
+          'Drivers to find chargers, start sessions and make payments',
+          'Technicians to install, configure and test charging equipment',
+          'Operators to manage sites and monitor the charging network',
+          'Charging stations to send events and receive commands',
+          'External providers to handle payments and notifications'
+        ],
+        closing: 'The platform connects people, cloud software and physical machines.'
+      },
+      {
+        heading: 'The basic charging journey',
+        paragraphs: [
+          'A simplified driver journey looks like this:',
+          'Driver arrives at a charging site -> connects the vehicle -> opens the application -> starts a charging session -> pays -> platform tracks the session -> driver is notified when it ends',
+          'This journey gives us the first set of platform responsibilities.',
+          'The system needs client applications, backend services, charger communication, data storage and external integrations.'
+        ]
+      },
+      {
+        heading: 'The client applications',
+        paragraphs: [
+          'The platform has three main software surfaces.',
+          'Driver application: used to discover charging locations, view availability, start and stop sessions, make payments, and monitor charging progress.',
+          'Technician portal: used to register charging equipment, configure chargers, and run installation and commissioning tests.',
+          'Operator portal: used to create and manage charging sites, monitor equipment, manage tariffs and availability, and coordinate technicians.',
+          'These applications serve different users, but they all communicate with the same platform core.'
+        ]
+      },
+      {
+        heading: 'How chargers reach the platform',
+        paragraphs: [
+          'Not every charger integrates in the same way.',
+          'An OCPP-native charger can connect directly to the platform through an OCPP gateway over WebSockets.',
+          'Charging Station -> OCPP Gateway -> Platform',
+          'Some chargers remain behind the manufacturer’s platform.',
+          'In that case, the integration may look like: Charging Station -> OEM Platform -> API or Webhook -> Platform',
+          'Both paths allow the charger to participate in the platform, but they provide different levels of control and visibility.'
+        ]
+      },
+      {
+        heading: 'Event processing',
+        paragraphs: [
+          'Charging stations can produce frequent events, including heartbeats, status updates, meter values, health information and raw OCPP messages.',
+          'An event broker sits between charger communication and the rest of the platform.',
+          'It helps buffer device traffic and allows operational processing and telemetry processing to remain separate.'
+        ]
+      },
+      {
+        heading: 'Operational data and telemetry',
+        paragraphs: [
+          'The platform also has two different data workloads.',
+          'The operational database stores users, charging sites, configuration, transactions, payments and charging-session records.',
+          'The telemetry database stores heartbeats, charger status history, meter values, health events and raw charger communication.',
+          'Operational records and high-frequency machine data serve different purposes, so the architecture treats them separately.'
+        ]
+      },
+      {
+        heading: 'The initial architecture',
+        paragraphs: [
+          'The first version of the platform includes a driver application, technician portal, operator portal, platform backend, OCPP gateway, event broker, operational database, telemetry database, payment provider, notification provider, OEM integration path and physical charging stations.',
+          'This gives us the foundation for the rest of the series.',
+          'The goal of Episode 1 is not to finalise every service or implementation detail.',
+          'It is to understand the domain and establish the main boundaries of the system.'
+        ]
+      },
+      {
+        heading: 'What comes next?',
+        paragraphs: [
+          'Now that the platform architecture exists, the next question is:',
+          'How does a physical charger become registered, connected, tested and active inside the platform?',
+          'That is where Episode 2 begins.'
+        ]
+      }
+    ]
+  }
+];
+
 const IDEAS = [
+  {
+    ...ARTICLES[0],
+    url: `/articles/${ARTICLES[0].slug}`
+  },
   {
     title: 'EV Charging Platform System Design Series',
     type: 'YouTube Series',
     premise: 'Designing an EV charging platform through requirements, workflows, OCPP, reliability, and system boundaries.',
     readTime: 'Series',
     category: 'Architecture Beyond the Diagram',
+    image: '/series/ev-charging-platform/playlist_thumbnail.webp',
     url: EV_CHARGING_PLAYLIST_URL
-  },
-  {
-    title: 'What Is the Facility Model in Software Engineering?',
-    type: 'Article',
-    premise: 'A conceptual blueprint for modeling software boundaries like physical industrial facilities.',
-    readTime: '8 min read',
-    category: 'Software Architecture'
-  },
-  {
-    title: 'Code Is Cheap. Engineering Judgment Is Expensive.',
-    type: 'Article',
-    premise: 'Why LLMs change typing velocity but make senior architectural judgment more vital than ever.',
-    readTime: '6 min read',
-    category: 'Engineering Leadership'
   }
 ];
 
+function ArticlePage({ article }) {
+  return (
+    <div className="min-h-screen bg-[#FDFBF7] text-zinc-900 font-sans selection:bg-[#78826F] selection:text-white">
+      <header className="border-b border-zinc-200 bg-[#FDFBF7]/95 backdrop-blur-md">
+        <div className="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
+          <a href="/" className="flex items-center gap-3 group">
+            <div className="w-10 h-10 rounded bg-[#4F5849] flex items-center justify-center font-bold text-white text-lg group-hover:bg-[#3D4537] transition-colors">
+              PO
+            </div>
+            <span className="font-bold tracking-tight text-xl hidden sm:block">PrinceOmonu</span>
+          </a>
+
+          <a href="/#ideas" className="inline-flex items-center gap-2 text-sm font-bold text-[#4F5849] hover:underline">
+            Back to ideas
+            <ArrowRight className="w-4 h-4 rotate-180 order-first" />
+          </a>
+        </div>
+      </header>
+
+      <main>
+        <article className="max-w-5xl mx-auto px-6 py-12 md:py-20">
+          <div className="max-w-3xl">
+            <div className="flex flex-wrap items-center gap-3 mb-5">
+              <span className="text-[10px] font-bold uppercase tracking-widest bg-[#F4F1EA] text-[#4F5849] px-3 py-1 rounded-full border border-zinc-200">
+                {article.category}
+              </span>
+              <span className="text-xs font-mono text-zinc-400">{article.readTime}</span>
+            </div>
+
+            <h1 className="text-4xl md:text-6xl font-black tracking-tighter leading-[1.05]">
+              {article.title}
+            </h1>
+            <p className="text-zinc-600 text-lg leading-relaxed font-medium mt-6">
+              {article.premise}
+            </p>
+          </div>
+
+          <div className="mt-10 overflow-hidden rounded-3xl border border-zinc-200 bg-[#F4F1EA] shadow-sm">
+            <img
+              src={article.image}
+              alt={`${article.title} thumbnail`}
+              width="1672"
+              height="941"
+              className="w-full h-auto"
+              decoding="async"
+              fetchPriority="high"
+            />
+          </div>
+
+          <div className="grid lg:grid-cols-[1fr_220px] gap-12 mt-12">
+            <div className="prose-content space-y-10">
+              <section className="space-y-5 text-zinc-700 text-base md:text-lg leading-relaxed font-medium">
+                {article.intro.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </section>
+
+              {article.sections.map((section) => (
+                <section key={section.heading} className="space-y-5">
+                  <h2 className="text-2xl md:text-3xl font-black tracking-tight text-zinc-950">
+                    {section.heading}
+                  </h2>
+
+                  {section.paragraphs.map((paragraph) => (
+                    <p key={paragraph} className="text-zinc-700 text-base md:text-lg leading-relaxed font-medium">
+                      {paragraph}
+                    </p>
+                  ))}
+
+                  {section.listIntro && (
+                    <p className="text-zinc-700 text-base md:text-lg leading-relaxed font-medium">
+                      {section.listIntro}
+                    </p>
+                  )}
+
+                  {section.bullets && (
+                    <ul className="space-y-3">
+                      {section.bullets.map((item) => (
+                        <li key={item} className="flex items-start gap-3 text-zinc-700 text-base md:text-lg leading-relaxed font-medium">
+                          <CheckCircle className="w-5 h-5 text-[#4F5849] shrink-0 mt-1" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {section.closing && (
+                    <p className="text-zinc-700 text-base md:text-lg leading-relaxed font-medium">
+                      {section.closing}
+                    </p>
+                  )}
+                </section>
+              ))}
+            </div>
+
+            <aside className="lg:sticky lg:top-8 h-fit bg-[#2D3328] text-white border border-[#3D4537] rounded-2xl p-6 space-y-5">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-widest text-[#A8B59E] mb-2">Watch Episode 1</p>
+                <h2 className="text-xl font-black leading-tight">Requirements, constraints and architecture</h2>
+              </div>
+              <a
+                href={article.youtubeUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 bg-[#78826F] hover:bg-[#8A9581] text-white font-bold text-sm px-5 py-3 rounded-full transition-colors"
+              >
+                Open video
+                <Play className="w-4 h-4 fill-current" />
+              </a>
+            </aside>
+          </div>
+        </article>
+      </main>
+    </div>
+  );
+}
+
 export default function App() {
+  const articlePath = typeof window !== 'undefined' ? window.location.pathname : '/';
+  const activeArticle = ARTICLES.find((article) => articlePath === `/articles/${article.slug}`);
+
+  if (activeArticle) {
+    return <ArticlePage article={activeArticle} />;
+  }
+
+  return <HomePage />;
+}
+
+function HomePage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [visibleEpisodeCounts, setVisibleEpisodeCounts] = useState(() =>
     Object.fromEntries(
@@ -499,8 +723,14 @@ export default function App() {
             <div className="absolute inset-0 bg-[#E8E3D8] rounded-3xl transform rotate-3 scale-105 z-0"></div>
             <div className="relative z-10 overflow-hidden rounded-3xl shadow-2xl bg-[#E8E3D8] flex items-end justify-center min-h-[460px] md:min-h-[580px]">
               <img
-                src="https://eg9s59jicl.ufs.sh/f/THHO6iJF1C0Ziyysvyg5eO3aZuqylUDT9CtAmRzwgInfHhBs"
+                src="/images/prince-hero-720.webp"
+                srcSet="/images/prince-hero-480.webp 480w, /images/prince-hero-720.webp 720w, /images/prince-hero-948.webp 948w"
+                sizes="(min-width: 768px) 46vw, calc(100vw - 48px)"
                 alt="Prince Omonu"
+                width="948"
+                height="1444"
+                decoding="async"
+                fetchPriority="high"
                 className="w-full h-[460px] md:h-[580px] object-cover object-top transition-all duration-500 hover:scale-[1.02]"
               />
             </div>
@@ -532,8 +762,8 @@ export default function App() {
         {/* 4. ARCHITECTURE BEYOND THE DIAGRAM */}
         <section id="series" className="max-w-7xl mx-auto px-6 py-24 md:py-32">
           <div className="mb-12 max-w-3xl">
-            <h2 className="text-sm font-bold text-zinc-400 uppercase tracking-widest mb-2">— Architecture Beyond the Diagram</h2>
-            <p className="text-4xl md:text-5xl font-black tracking-tighter mb-4">System design series.</p>
+            <p className="text-sm font-bold text-zinc-400 uppercase tracking-widest mb-2">— Architecture Beyond the Diagram</p>
+            <h2 className="text-4xl md:text-5xl font-black tracking-tighter mb-4">System design series.</h2>
             <p className="text-zinc-600 text-base font-medium">
               Practical architecture playlists on real platform problems. Current releases are shown here, with room for future series as they come online.
             </p>
@@ -553,6 +783,10 @@ export default function App() {
                     <img
                       src={playlist.image}
                       alt={`${playlist.title} playlist thumbnail`}
+                      width="1200"
+                      height="675"
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                     />
                     <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors"></div>
@@ -615,7 +849,10 @@ export default function App() {
                               <img
                                 src={episode.image}
                                 alt={`${episode.title} thumbnail`}
+                                width="700"
+                                height="394"
                                 loading="lazy"
+                                decoding="async"
                                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                               />
                             ) : (
@@ -705,8 +942,8 @@ export default function App() {
         <section className="bg-[#2D3328] text-white py-24 md:py-32">
           <div className="max-w-7xl mx-auto px-6">
             <div className="mb-16 max-w-2xl">
-              <h2 className="text-sm font-bold text-[#A8B59E] uppercase tracking-widest mb-2">— Process</h2>
-              <p className="text-4xl md:text-5xl font-black tracking-tighter">How I turn difficult problems into working systems.</p>
+              <p className="text-sm font-bold text-[#A8B59E] uppercase tracking-widest mb-2">— Process</p>
+              <h2 className="text-4xl md:text-5xl font-black tracking-tighter">How I turn difficult problems into working systems.</h2>
             </div>
 
             <div className="grid md:grid-cols-4 gap-8">
@@ -730,8 +967,8 @@ export default function App() {
         <section id="builds" className="max-w-7xl mx-auto px-6 py-24 md:py-32">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-5">
             <div className="max-w-3xl">
-              <h2 className="text-sm font-bold text-zinc-400 uppercase tracking-widest mb-2">— Selected Builds</h2>
-              <p className="text-4xl md:text-5xl font-black tracking-tighter">Apps, platforms, and client products.</p>
+              <p className="text-sm font-bold text-zinc-400 uppercase tracking-widest mb-2">— Selected Builds</p>
+              <h2 className="text-4xl md:text-5xl font-black tracking-tighter">Apps, platforms, and client products.</h2>
             </div>
             <p className="text-zinc-500 max-w-md text-sm font-medium">
               Product and client builds spanning tools, platforms, marketplaces, and public-facing systems.
@@ -776,8 +1013,8 @@ export default function App() {
         {/* 7. CAPABILITIES */}
         <section id="capabilities" className="max-w-7xl mx-auto px-6 py-24 md:py-32">
           <div className="mb-16">
-            <h2 className="text-sm font-bold text-zinc-400 uppercase tracking-widest mb-2">— Capabilities</h2>
-            <p className="text-4xl md:text-5xl font-black tracking-tighter">Technical depth & leadership scope.</p>
+            <p className="text-sm font-bold text-zinc-400 uppercase tracking-widest mb-2">— Capabilities</p>
+            <h2 className="text-4xl md:text-5xl font-black tracking-tighter">Technical depth & leadership scope.</h2>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
@@ -808,8 +1045,8 @@ export default function App() {
         <section id="experience" className="bg-[#F4F1EA] py-24 md:py-32 border-y border-zinc-200">
           <div className="max-w-5xl mx-auto px-6">
             <div className="mb-16">
-              <h2 className="text-sm font-bold text-zinc-400 uppercase tracking-widest mb-2">— Experience</h2>
-              <p className="text-4xl md:text-5xl font-black tracking-tighter">Experience across architecture, engineering, and leadership.</p>
+              <p className="text-sm font-bold text-zinc-400 uppercase tracking-widest mb-2">— Experience</p>
+              <h2 className="text-4xl md:text-5xl font-black tracking-tighter">Experience across architecture, engineering, and leadership.</h2>
             </div>
 
             <div className="space-y-8">
@@ -870,6 +1107,10 @@ export default function App() {
               <img
                 src="https://eg9s59jicl.ufs.sh/f/THHO6iJF1C0ZuD5x5NfjKwDhYXxfrRq567QnpFPE8t3TbiOg"
                 alt="Prince Omonu working"
+                width="900"
+                height="900"
+                loading="lazy"
+                decoding="async"
                 className="relative z-10 w-full h-[450px] object-cover object-top rounded-3xl shadow-xl"
               />
               <div className="absolute bottom-6 left-6 z-20 bg-[#2D3328] text-white px-4 py-2 rounded-full font-bold text-xs">
@@ -878,8 +1119,8 @@ export default function App() {
             </div>
 
             <div className="space-y-6">
-              <h2 className="text-sm font-bold text-zinc-400 uppercase tracking-widest">— About</h2>
-              <p className="text-4xl font-black tracking-tighter">Engineering philosophy & focus.</p>
+              <p className="text-sm font-bold text-zinc-400 uppercase tracking-widest">— About</p>
+              <h2 className="text-4xl font-black tracking-tighter">Engineering philosophy & focus.</h2>
 
               <div className="space-y-4 text-zinc-600 text-base leading-relaxed font-medium">
                 <p>
@@ -898,42 +1139,59 @@ export default function App() {
           <div className="max-w-7xl mx-auto px-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
               <div>
-                <h2 className="text-sm font-bold text-zinc-400 uppercase tracking-widest mb-2">— Ideas, Writing & Video</h2>
-                <p className="text-4xl md:text-5xl font-black tracking-tighter">Thinking in public.</p>
+                <p className="text-sm font-bold text-zinc-400 uppercase tracking-widest mb-2">— Ideas, Writing & Video</p>
+                <h2 className="text-4xl md:text-5xl font-black tracking-tighter">Thinking in public.</h2>
               </div>
               <p className="text-zinc-500 max-w-md text-sm font-medium">
                 Notes, videos, and thinking on architecture, backend systems, and engineering leadership.
               </p>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
               {IDEAS.map((idea, i) => (
-                <div key={i} className="bg-white border border-zinc-200 p-8 rounded-3xl flex flex-col justify-between space-y-6 shadow-sm">
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase tracking-widest bg-[#F4F1EA] text-[#4F5849] px-3 py-1 rounded-full">
-                        {idea.type}
-                      </span>
-                      <span className="text-xs font-mono text-zinc-400">{idea.readTime}</span>
+                <div key={i} className="bg-white border border-zinc-200 rounded-2xl flex flex-col justify-between overflow-hidden shadow-sm">
+                  {idea.image && (
+                    <div className="aspect-video bg-[#F4F1EA] overflow-hidden">
+                      <img
+                        src={idea.image}
+                        alt={`${idea.title} thumbnail`}
+                        width="1672"
+                        height="941"
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover"
+                      />
                     </div>
-                    <h3 className="text-xl font-bold">{idea.title}</h3>
-                    <p className="text-zinc-500 text-xs leading-relaxed">{idea.premise}</p>
-                  </div>
-
-                  {idea.url ? (
-                    <a
-                      href={idea.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 font-bold text-sm hover:underline text-[#4F5849]"
-                    >
-                      Watch the series <ArrowRight className="w-4 h-4" />
-                    </a>
-                  ) : (
-                    <button className="inline-flex items-center gap-2 font-bold text-sm hover:underline text-[#4F5849]">
-                      Read article <ArrowRight className="w-4 h-4" />
-                    </button>
                   )}
+
+                  <div className="p-6 flex flex-col justify-between gap-6 grow">
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-[10px] font-bold uppercase tracking-widest bg-[#F4F1EA] text-[#4F5849] px-3 py-1 rounded-full">
+                          {idea.type}
+                        </span>
+                        <span className="text-xs font-mono text-zinc-400 shrink-0">{idea.readTime}</span>
+                      </div>
+                      <h3 className="text-xl font-bold leading-tight">{idea.title}</h3>
+                      <p className="text-zinc-500 text-xs leading-relaxed">{idea.premise}</p>
+                    </div>
+
+                    {idea.url ? (
+                      <a
+                        href={idea.url}
+                        target={idea.url.startsWith('http') ? '_blank' : undefined}
+                        rel={idea.url.startsWith('http') ? 'noreferrer' : undefined}
+                        className="inline-flex items-center gap-2 font-bold text-sm hover:underline text-[#4F5849]"
+                      >
+                        {idea.type === 'YouTube Series' ? 'Watch the series' : 'Read article'}
+                        <ArrowRight className="w-4 h-4" />
+                      </a>
+                    ) : (
+                      <button className="inline-flex items-center gap-2 font-bold text-sm hover:underline text-[#4F5849]">
+                        Read article <ArrowRight className="w-4 h-4" />
+                      </button>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
@@ -974,11 +1232,11 @@ export default function App() {
           <div className="max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-16">
             <div className="space-y-8">
               <div>
-                <h2 className="text-sm font-bold text-[#A8B59E] uppercase tracking-widest mb-2">— Let's Connect</h2>
-                <p className="text-4xl md:text-5xl font-black tracking-tighter leading-[1.1] mb-6">
+                <p className="text-sm font-bold text-[#A8B59E] uppercase tracking-widest mb-2">— Let's Connect</p>
+                <h2 className="text-4xl md:text-5xl font-black tracking-tighter leading-[1.1] mb-6">
                   Let’s solve <br />
                   something difficult.
-                </p>
+                </h2>
                 <p className="text-zinc-300 text-base leading-relaxed">
                   Hiring for a technical leadership role, planning a complex software platform, or looking for an experienced architecture partner? Send me the context.
                 </p>

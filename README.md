@@ -33,9 +33,16 @@ Building Facility Scope and formalising the Facility Model as a practical method
 
 TypeScript · Go · Rust · PostgreSQL · Linux · Docker · WireGuard
 
-## Writing and Video
+## Ideas
 
-Architecture, backend engineering, developer tooling, and software education.
+- Articles: [princeomonu.com/#ideas](https://princeomonu.com/#ideas)
+- Videos: [princeomonu.com/#series](https://princeomonu.com/#series)
+
+## Architecture Series
+
+- EV Charging Platform: [princeomonu.com/#series](https://princeomonu.com/#series)
+- Requirements, constraints, and architecture: [princeomonu.com/articles/how-to-design-an-ev-charging-platform-requirements-constraints-architecture](https://princeomonu.com/articles/how-to-design-an-ev-charging-platform-requirements-constraints-architecture)
+- Charger onboarding, OCPP, telemetry, reliability, payments, and operations
 
 ## Links
 
