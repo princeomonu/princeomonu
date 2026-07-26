@@ -650,7 +650,7 @@ function HomePage() {
                 {item}
               </button>
             ))}
-            <a href="https://eg9s59jicl.ufs.sh/f/THHO6iJF1C0ZnSvLP5cQsCP8aI1E6ScoKvJ7OGi53qtk2w0u" target="_blank" rel="noreferrer" className="text-zinc-700 hover:text-[#4F5849] transition-colors">
+            <a href="https://eg9s59jicl.ufs.sh/f/THHO6iJF1C0ZWWB3M4v0RQ6cnL9s4X7VpS8gtE5AON1D2Jvh" target="_blank" rel="noreferrer" className="text-zinc-700 hover:text-[#4F5849] transition-colors">
               Resume
             </a>
           </nav>
@@ -686,7 +686,7 @@ function HomePage() {
                 {item}
               </button>
             ))}
-            <a href="https://eg9s59jicl.ufs.sh/f/THHO6iJF1C0ZnSvLP5cQsCP8aI1E6ScoKvJ7OGi53qtk2w0u" target="_blank" rel="noreferrer" className="block w-full text-left py-2 text-lg font-bold">
+            <a href="https://eg9s59jicl.ufs.sh/f/THHO6iJF1C0ZWWB3M4v0RQ6cnL9s4X7VpS8gtE5AON1D2Jvh" target="_blank" rel="noreferrer" className="block w-full text-left py-2 text-lg font-bold">
               Resume
             </a>
             <button
@@ -1401,7 +1401,7 @@ function HomePage() {
             <a href="https://x.com/twittn_prince" target="_blank" rel="noreferrer" aria-label="X" className="hover:text-[#A8B59E] transition-colors"><XBrandIcon className="w-3.5 h-3.5" /></a>
             <a href="https://www.youtube.com/@princeomonu" target="_blank" rel="noreferrer" aria-label="YouTube" className="hover:text-[#A8B59E] transition-colors"><Youtube className="w-4 h-4" /></a>
             <a href="mailto:hello@princeomonu.com" aria-label="Email" className="hover:text-[#A8B59E] transition-colors"><Mail className="w-4 h-4" /></a>
-            <a href="https://eg9s59jicl.ufs.sh/f/THHO6iJF1C0ZnSvLP5cQsCP8aI1E6ScoKvJ7OGi53qtk2w0u" target="_blank" rel="noreferrer" className="hover:text-[#A8B59E] transition-colors">Resume</a>
+            <a href="https://eg9s59jicl.ufs.sh/f/THHO6iJF1C0ZWWB3M4v0RQ6cnL9s4X7VpS8gtE5AON1D2Jvh" target="_blank" rel="noreferrer" className="hover:text-[#A8B59E] transition-colors">Resume</a>
           </div>
         </div>
       </footer>
