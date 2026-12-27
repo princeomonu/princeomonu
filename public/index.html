@@ -64,7 +64,7 @@ img,video,svg{display:block;max-width:100%}
 .film [hidden]{display:none}
 .reel .film a span{left:auto;right:10px;bottom:10px;height:46px;padding:0 16px 0 14px;gap:9px;font-size:16px}
 
-.me{background:var(--pale);padding-block:clamp(48px,7vw,104px)}
+.me{background:var(--earth);color:#fff;padding-block:clamp(48px,7vw,104px)}
 .me .in{display:grid;gap:28px}
 .me img{width:100%;height:auto;max-width:460px;margin-inline:auto;border-radius:14px}
 .me .in div{display:grid;gap:16px;align-content:center}
@@ -91,7 +91,6 @@ img,video,svg{display:block;max-width:100%}
 footer{background:var(--ink);color:#f6e3c6;padding:26px 0}
 footer .in{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;align-items:center}
 footer nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:600}
-footer small{flex:1 0 100%;font-size:14px;opacity:.8}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 
 @media(max-width:799px){
@@ -153,22 +152,8 @@ if (/(^|\.)princeomonu\.com$/.test(location.hostname)) {
  </div>
 </div>
 
-<section class="story farmer" id="stories">
- <div class="in">
-  <div class="words">
-   <h2>The Engineer Farmer</h2>
-   <p class="line">“I took your job. Now you can take your father’s.”</p>
-   <p>AI takes his job, so he goes home to his father’s farm, where half the tomatoes rot before the buyers come. Then he puts that same AI to work.</p>
-   <p class="meta">Watch in 2 min 46 s</p>
-  </div>
-  <div class="film" data-youtube="gzZSMTlmwb0" data-title="The Engineer Farmer">
-   <video playsinline preload="none" poster="/img/farmer-poster.jpg" aria-label="The Engineer Farmer"></video>
-   <button type="button" aria-label="Play The Engineer Farmer"><span><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M0 0l18 10L0 20z" fill="currentColor"/></svg>Play</span></button>
-  </div>
- </div>
-</section>
-
-<section class="story ballot">
+<!-- Newest film first: put each new one on top, with id="stories" on it. -->
+<section class="story ballot" id="stories">
  <div class="in">
   <div class="words">
    <h2>After the Ballot</h2>
@@ -179,6 +164,21 @@ if (/(^|\.)princeomonu\.com$/.test(location.hostname)) {
   <div class="film" data-youtube="UHzm7HBOr2g" data-title="After the Ballot">
    <video playsinline preload="none" poster="/img/ballot-poster.jpg" aria-label="After the Ballot"></video>
    <button type="button" aria-label="Play After the Ballot"><span><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M0 0l18 10L0 20z" fill="currentColor"/></svg>Play</span></button>
+  </div>
+ </div>
+</section>
+
+<section class="story farmer">
+ <div class="in">
+  <div class="words">
+   <h2>The Engineer Farmer</h2>
+   <p class="line">“I took your job. Now you can take your father’s.”</p>
+   <p>AI takes his job, so he goes home to his father’s farm, where half the tomatoes rot before the buyers come. Then he puts that same AI to work.</p>
+   <p class="meta">Watch in 2 min 46 s</p>
+  </div>
+  <div class="film" data-youtube="gzZSMTlmwb0" data-title="The Engineer Farmer">
+   <video playsinline preload="none" poster="/img/farmer-poster.jpg" aria-label="The Engineer Farmer"></video>
+   <button type="button" aria-label="Play The Engineer Farmer"><span><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M0 0l18 10L0 20z" fill="currentColor"/></svg>Play</span></button>
   </div>
  </div>
 </section>
@@ -241,7 +241,6 @@ if (/(^|\.)princeomonu\.com$/.test(location.hostname)) {
   <a href="https://www.youtube.com/@princeomonu">YouTube</a>
   <a href="https://www.facebook.com/profile.php?id=100077844587066">Facebook</a>
  </nav>
- <small>Google Analytics counts visits to this site.</small>
 </div></footer>
 
 <script>
