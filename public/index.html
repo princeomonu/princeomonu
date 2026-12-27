@@ -35,16 +35,40 @@ img,video,svg{display:block;max-width:100%}
 .btn:hover{background:#432413}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 
-.hero{position:relative;display:grid}
-.hero header{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;color:#fff;text-shadow:0 1px 8px #2b1207}
+.hero{position:relative;height:100vh;height:100svh;min-height:340px;overflow:hidden;background:#0d0705;color:#fff;isolation:isolate}
+/* The picture keeps its own shape and always covers the screen, so the torches and smoke stay on the right spots. */
+.scene{--w:max(100vw,177.8svh);position:absolute;z-index:-3;width:var(--w);aspect-ratio:16/9;left:calc((100vw - var(--w))*.68);top:calc((100svh - var(--w)*.5625)*.12);transform-origin:78% 38%;animation:closer 26s cubic-bezier(.2,.5,.3,1) both}
+.scene img{width:100%;height:100%}
+.torch{position:absolute;width:30%;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(#ffb04a80,#ff8a2a33 30%,#ff7a1a00 68%);animation:flame 2.9s linear infinite}
+.t1{left:2.5%;top:51%}.t2{left:99%;top:49%;animation-duration:3.7s;animation-delay:-1.3s}
+.air{position:absolute;inset:0;z-index:-2;width:100%;height:100%;pointer-events:none}
+.shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0a0504d9,#0a05049e 32%,#0a050400 60%),linear-gradient(0deg,#0a0504a6,#0a050400 26%)}
+@keyframes closer{from{transform:scale(1)}to{transform:scale(1.055)}}
+@keyframes flame{0%,100%{opacity:.75}9%{opacity:1}17%{opacity:.6}31%{opacity:.92}38%{opacity:.68}52%{opacity:1}61%{opacity:.8}74%{opacity:.55}86%{opacity:.95}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.hero header{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:10px var(--side)}
+.hero{--side:clamp(20px,4.6vw,84px)}
 .hero header a{display:flex;align-items:center;min-height:44px;text-decoration:none}
 .name{font:400 21px/1 var(--head)}
 .join{font-weight:700}
-.view{position:relative;height:min(50svh,560px);min-height:270px;overflow:hidden;background:#8a441f url(/img/opening-first.jpg) center 70%/cover}
-.view::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:110px;background:linear-gradient(#3a180999,#3a180900)}
-.view video{width:100%;height:100%;object-fit:cover;object-position:center 72%}
-.say{padding:26px 20px 40px;display:grid;gap:16px;justify-items:start}
-.say p{font-size:19px;line-height:1.45}
+.say{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(14px,2.8svh,26px);padding:64px var(--side) 48px;max-width:calc(47vw + 20px)}
+.say>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.say>:nth-child(2){animation-delay:.12s}.say>:nth-child(3){animation-delay:.24s}
+.say h1{font-size:clamp(34px,min(6vw,13.5svh),116px);line-height:1.02;text-wrap:pretty}
+.say p{font-size:clamp(17px,1.45vw,23px);line-height:1.45;max-width:25em}
+.say .btn{background:var(--sun);color:var(--ink)}
+.say .btn:hover{background:#ffd158}
+.from{position:absolute;left:var(--side);bottom:8px;font-size:14px;min-height:44px;display:flex;align-items:center;color:#fffc;text-decoration:none}
+.from:hover{text-decoration:underline}
+@media(max-aspect-ratio:1/1){
+ .scene{--w:max(100vw,56.25svh);aspect-ratio:9/16;left:calc((100vw - var(--w))*.55);top:calc((100svh - var(--w)*1.7778)*.6);transform-origin:52% 58%}
+ .torch{width:62%}.t1{left:3%;top:48.8%}.t2{left:98%;top:48%}
+ .shade{background:linear-gradient(180deg,#0a0504b3,#0a050466 24%,#0a050400 40%),linear-gradient(0deg,#0a0504f2,#0a0504d6 18%,#0a050400 40%)}
+ .say{max-width:none;justify-content:flex-start;gap:12px;padding:66px var(--side) 46px}
+ .say h1{font-size:min(11.4vw,6.7svh,84px)}
+ .say p{margin-top:auto;font-size:clamp(16px,2.5svh,26px);line-height:1.4}
+ .from{bottom:2px}
+}
 
 .story{padding-block:clamp(48px,7vw,104px)}
 .story .in{display:grid;gap:26px}
@@ -101,12 +125,6 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  .story .film{margin-block:8px}
 }
 @media(min-width:800px){
- .hero{grid-template-columns:1fr 1fr;min-height:min(92svh,860px)}
- .hero header{color:var(--ink);text-shadow:none;padding:18px max(32px,(100% - 1160px)/2)}
- .hero .join{color:#fff;text-shadow:0 1px 8px #2b1207}
- .view{order:2;height:auto}
- .say{align-content:center;gap:24px;padding:100px 40px 60px max(32px,(100vw - 1160px)/2)}
- .say p{font-size:21px}
  .story .in{grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(40px,8vw,120px)}
  .ballot .in{grid-template-columns:minmax(0,400px) minmax(0,1fr)}
  .ballot .film{order:-1}
@@ -115,7 +133,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  .shorts{display:contents}
  .follow span{flex:none;margin-right:8px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scene,.torch,.say>*{animation:none}}
 </style>
 <script>
 // Google Analytics, on the real address only. It never gets names, emails, numbers or answers from the form.
@@ -137,19 +155,26 @@ if (/(^|\.)princeomonu\.com$/.test(location.hostname)) {
 </head>
 <body>
 
-<div class="hero">
+<div class="hero" id="top">
+ <div class="scene">
+  <picture>
+   <source media="(max-aspect-ratio: 1/1)" srcset="/img/last-heir-tall.webp" width="864" height="1536">
+   <img src="/img/last-heir-wide.webp" width="1536" height="864" fetchpriority="high" alt="A frightened boy stands in front of a huge cracked bronze bell. A grey clawed hand reaches out of the crack onto his shoulder.">
+  </picture>
+  <i class="torch t1"></i><i class="torch t2"></i>
+ </div>
+ <canvas class="air" id="air" aria-hidden="true"></canvas>
+ <div class="shade"></div>
  <header>
-  <a class="name" href="#top" id="top">Prince Omonu</a>
+  <a class="name" href="#top">Prince Omonu</a>
   <a class="join" href="/learn">Learn with me</a>
  </header>
- <div class="view" role="img" aria-label="A father and son stand in their red earth compound, looking out through an open gate. From The Engineer Farmer.">
-  <video id="opening" muted playsinline preload="none" poster="/img/opening-first.jpg" src="/films/opening.mp4" tabindex="-1" aria-hidden="true"></video>
- </div>
  <div class="say">
   <h1>I share ideas through AI stories.</h1>
   <p>What I think, what I feel and what I believe is possible, told so you can see it.</p>
   <a class="btn" href="#stories">Watch the stories</a>
  </div>
+ <a class="from" href="#curie">From my film The Last Heir</a>
 </div>
 
 <!-- Newest film first: put each new one on top, with id="stories" on it. -->
@@ -194,7 +219,7 @@ if (/(^|\.)princeomonu\.com$/.test(location.hostname)) {
  </div>
 </section>
 
-<section class="curie">
+<section class="curie" id="curie">
  <div class="in">
   <div class="top">
    <h2>I also run Curie Creative</h2>
@@ -245,10 +270,51 @@ if (/(^|\.)princeomonu\.com$/.test(location.hostname)) {
 
 <script>
 {
-  // The opening shot plays once and rests on the wide view. It stays a still picture for people who save data or turn motion off.
-  const opening = document.getElementById('opening');
+  // Sparks from the torches and smoke from the crack in the bell. Off for people who turn motion off or save data, and it stops itself on a phone that can't keep up.
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
-  if (!calm) opening.play().catch(() => {});
+  const air = document.getElementById('air'), hero = air.parentElement, scene = hero.querySelector('.scene');
+  if (calm) air.remove(); else {
+    const pen = air.getContext('2d'), sprite = (size, stops) => {
+      const c = document.createElement('canvas'), p = c.getContext('2d'); c.width = c.height = size;
+      const g = p.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+      stops.forEach(([at, colour]) => g.addColorStop(at, colour)); p.fillStyle = g; p.fillRect(0, 0, size, size); return c;
+    };
+    const spark = sprite(32, [[0, '#fff0c8'], [.18, '#ffb347'], [.4, '#ff7a1a55'], [1, '#ff5a0000']]);
+    const puff = sprite(128, [[0, '#b9c2cc30'], [.5, '#a9b4c016'], [1, '#a9b4c000']]);
+    let W, H, box, on = true, last = 0, slow = 0, frames = 0;
+    const any = (a, b) => a + Math.random() * (b - a);
+    const size = () => { W = air.width = hero.clientWidth; H = air.height = hero.clientHeight; const a = scene.getBoundingClientRect(), b = hero.getBoundingClientRect(); box = { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height, tall: a.height > a.width }; };
+    const sparks = Array.from({ length: innerWidth < 700 ? 26 : 46 }, () => ({ age: 1 })), puffs = Array.from({ length: 7 }, (_, i) => ({ age: i / 7 }));
+    const light = s => Object.assign(s, { age: 0, life: any(4, 10), x: any(-.05, 1.02) * W, y: any(.55, 1.08) * H, up: any(18, 60) * H / 800, side: any(-10, 22), sway: any(4, 22), turn: any(.4, 1.6), r: Math.random() < .15 ? any(9, 16) : any(3, 7) });
+    size(); addEventListener('resize', size);
+    sparks.forEach(s => { light(s); s.age = Math.random(); });
+    new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) { last = 0; requestAnimationFrame(tick); } }).observe(hero);
+    requestAnimationFrame(tick);
+    function tick(now) {
+      if (!on || !air.isConnected) return;
+      requestAnimationFrame(tick);
+      if (now - last < 30) return;
+      const step = last ? (now - last) / 1000 : .03; last = now;
+      if (step < 1 && ++frames < 90 && step > .07 && ++slow > 30) return air.remove();
+      const dt = Math.min(step, .1);
+      pen.clearRect(0, 0, W, H);
+      const cx = box.x + box.w * (box.tall ? .72 : .555), cy = box.y + box.h * (box.tall ? .5 : .42), u = Math.min(box.w, box.h);
+      for (const p of puffs) {
+        if ((p.age += dt / 9) > 1) { p.age -= 1; p.lean = any(-.12, .16); }
+        const r = u * (.16 + p.age * .42);
+        pen.globalAlpha = Math.sin(p.age * Math.PI);
+        pen.drawImage(puff, cx + u * (p.lean ?? .05) * p.age - r / 2, cy - u * .42 * p.age - r / 2, r, r);
+      }
+      pen.globalCompositeOperation = 'lighter';
+      for (const s of sparks) {
+        if ((s.age += dt / s.life) > 1) light(s);
+        s.x += (s.side + Math.sin(now / 1000 * s.turn + s.life) * s.sway) * dt; s.y -= s.up * dt;
+        pen.globalAlpha = Math.sin(s.age * Math.PI) * (.75 + .25 * Math.sin(now / 90 + s.life * 9));
+        pen.drawImage(spark, s.x - s.r / 2, s.y - s.r / 2, s.r, s.r);
+      }
+      pen.globalCompositeOperation = 'source-over';
+    }
+  }
 
   const films = [...document.querySelectorAll('.film')];
   // On the real site the films play in YouTube's own player, so every watch counts there. The private preview can't load YouTube, so it plays a copy.
