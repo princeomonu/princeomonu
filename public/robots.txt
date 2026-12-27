@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://princeomonu.com/sitemap.xml
+Sitemap: https://www.princeomonu.com/sitemap.xml

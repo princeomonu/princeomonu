@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Learn with Prince Omonu</title>
 <meta name="description" content="A class on making AI stories is coming soon. Join the list.">
-<link rel="canonical" href="https://princeomonu.com/learn">
+<link rel="canonical" href="https://www.princeomonu.com/learn">
 <meta name="theme-color" content="#f5bd27">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://princeomonu.com/learn">
+<meta property="og:url" content="https://www.princeomonu.com/learn">
 <meta property="og:title" content="Learn to turn your ideas into AI stories">
 <meta property="og:description" content="A class on making AI stories is coming soon. Join the waitlist.">
-<meta property="og:image" content="https://princeomonu.com/img/share.jpg">
+<meta property="og:image" content="https://www.princeomonu.com/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,6 +60,23 @@ input:focus,textarea:focus{border-bottom-width:5px;padding-bottom:6px}
 input:focus-visible,textarea:focus-visible,h1:focus-visible{outline:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script>
+// Google Analytics, on the real address only. It never gets names, emails, numbers or answers from the form.
+if (/(^|\.)princeomonu\.com$/.test(location.hostname)) {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', 'G-BW8XQJFSF6');
+  const s = document.createElement('script');
+  s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-BW8XQJFSF6';
+  document.head.append(s);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="https://"]');
+    const site = a && ['tiktok', 'instagram', 'youtube', 'facebook'].find(n => new URL(a.href).hostname.endsWith(n + '.com'));
+    if (site) gtag('event', 'social_tap', { network: site, account: /curiecreative/.test(a.href) ? 'curie creative' : 'prince omonu' });
+  });
+}
+</script>
 </head>
 <body data-step="0">
 <div class="bar" id="bar"></div>
@@ -110,7 +127,7 @@ input:focus-visible,textarea:focus-visible,h1:focus-visible{outline:none}
   <textarea id="idea" name="idea" rows="3" maxlength="600" placeholder="A few words is fine"></textarea>
   <p class="err" role="alert"></p>
   <div class="go"><button class="btn" type="submit" id="send">Join the waitlist</button></div>
-  <p>I use your details only to contact you about the class and my new stories.</p>
+  <p>I use your details only to contact you about the class and my new stories. Google Analytics counts visits here, but never sees your answers.</p>
  </fieldset>
  <fieldset hidden>
   <h1 tabindex="-1" id="thanks">You’re on the list.</h1>
@@ -166,6 +183,7 @@ input:focus-visible,textarea:focus-visible,h1:focus-visible{outline:none}
       }
       el('thanks').textContent = `You’re on the list, ${el('name').value.trim().split(/\s+/)[0]}.`;
       if (!real) el('after').textContent = 'This is the preview, so nothing was saved. On the real site, your details would now be on Prince’s list.';
+      if (real) window.gtag?.('event', 'sign_up', { method: 'waitlist' });
       show(last);
     } catch {
       fault(5, 'That didn’t send. Check your connection and try again.');

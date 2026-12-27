@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prince Omonu</title>
 <meta name="description" content="I share ideas through AI stories. Watch the first two here.">
-<link rel="canonical" href="https://princeomonu.com/">
+<link rel="canonical" href="https://www.princeomonu.com/">
 <meta name="theme-color" content="#f5bd27">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://princeomonu.com/">
+<meta property="og:url" content="https://www.princeomonu.com/">
 <meta property="og:title" content="Prince Omonu">
 <meta property="og:description" content="I share ideas through AI stories. Watch the first two here.">
-<meta property="og:image" content="https://princeomonu.com/img/share.jpg">
+<meta property="og:image" content="https://www.princeomonu.com/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,6 +91,7 @@ img,video,svg{display:block;max-width:100%}
 footer{background:var(--ink);color:#f6e3c6;padding:26px 0}
 footer .in{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;align-items:center}
 footer nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:600}
+footer small{flex:1 0 100%;font-size:14px;opacity:.8}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 
 @media(max-width:799px){
@@ -117,6 +118,23 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<script>
+// Google Analytics, on the real address only. It never gets names, emails, numbers or answers from the form.
+if (/(^|\.)princeomonu\.com$/.test(location.hostname)) {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', 'G-BW8XQJFSF6');
+  const s = document.createElement('script');
+  s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-BW8XQJFSF6';
+  document.head.append(s);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="https://"]');
+    const site = a && ['tiktok', 'instagram', 'youtube', 'facebook'].find(n => new URL(a.href).hostname.endsWith(n + '.com'));
+    if (site) gtag('event', 'social_tap', { network: site, account: /curiecreative/.test(a.href) ? 'curie creative' : 'prince omonu' });
+  });
+}
+</script>
 </head>
 <body>
 
@@ -223,6 +241,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   <a href="https://www.youtube.com/@princeomonu">YouTube</a>
   <a href="https://www.facebook.com/profile.php?id=100077844587066">Facebook</a>
  </nav>
+ <small>Google Analytics counts visits to this site.</small>
 </div></footer>
 
 <script>
@@ -238,7 +257,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   for (const film of films) {
     if (real) {
       const player = document.createElement('iframe');
-      player.src = `https://www.youtube.com/embed/${film.dataset.youtube}?playsinline=1&rel=0`;
+      player.src = `https://www.youtube.com/embed/${film.dataset.youtube}?playsinline=1&rel=0&enablejsapi=1&origin=${location.origin}`;
       player.title = film.dataset.title;
       player.loading = 'lazy';
       player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
