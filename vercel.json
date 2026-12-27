@@ -1,9 +1,16 @@
 {
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist",
-  "framework": "vite",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/articles/:path*", "destination": "/", "permanent": false },
+    { "source": "/series/:path*", "destination": "/", "permanent": false }
+  ],
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/$1" },
-    { "source": "/(.*)", "destination": "/" }
+    { "source": "/api/join", "destination": "https://princeomonu-signups.omonuitanyi.workers.dev/api/join" },
+    { "source": "/((?!api/).*)", "destination": "/" }
   ]
 }

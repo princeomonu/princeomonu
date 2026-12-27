@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prince Omonu</title>
+<meta name="description" content="I share ideas through AI stories. Watch the first two here.">
+<link rel="canonical" href="https://princeomonu.com/">
+<meta name="theme-color" content="#f5bd27">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://princeomonu.com/">
+<meta property="og:title" content="Prince Omonu">
+<meta property="og:description" content="I share ideas through AI stories. Watch the first two here.">
+<meta property="og:image" content="https://princeomonu.com/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--sun:#f5bd27;--ink:#24120a;--green:#0d5a3a;--earth:#7f3214;--pale:#fff4d6;
+ --head:"Young Serif",Georgia,"Noto Serif",serif;--body:Figtree,system-ui,Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sun);color:var(--ink);font:400 17px/1.55 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(39px,5.4vw,76px)}
+h2{font-size:clamp(34px,4.6vw,60px)}
+h3{font-size:clamp(25px,2.6vw,34px)}
+p{margin:0;max-width:34em;text-wrap:pretty}
+a{color:inherit}
+img,video,svg{display:block;max-width:100%}
+.in{width:min(1160px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:0;border-radius:27px;background:var(--ink);color:#fff;font:700 18px/1 var(--body);text-decoration:none;cursor:pointer}
+.btn:hover{background:#432413}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+
+.hero{position:relative;display:grid}
+.hero header{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;color:#fff;text-shadow:0 1px 8px #2b1207}
+.hero header a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+.name{font:400 21px/1 var(--head)}
+.join{font-weight:700}
+.view{position:relative;height:min(50svh,560px);min-height:270px;overflow:hidden;background:#8a441f url(/img/opening-first.jpg) center 70%/cover}
+.view::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:110px;background:linear-gradient(#3a180999,#3a180900)}
+.view video{width:100%;height:100%;object-fit:cover;object-position:center 72%}
+.say{padding:26px 20px 40px;display:grid;gap:16px;justify-items:start}
+.say p{font-size:19px;line-height:1.45}
+
+.story{padding-block:clamp(48px,7vw,104px)}
+.story .in{display:grid;gap:26px}
+.words{display:grid;gap:16px;align-content:center}
+.line{font:400 clamp(22px,2.2vw,29px)/1.3 var(--head);max-width:22em}
+.meta{font-weight:600}
+.farmer{background:var(--pale)}
+.ballot{background:var(--green);color:#fff}
+.film{position:relative;width:min(100%,400px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#140a05;margin-inline:auto}
+.film iframe{width:100%;height:100%;border:0}
+.film video{width:100%;height:100%;object-fit:contain}
+.film button,.film a{position:absolute;inset:0;border:0;padding:0;background:none;cursor:pointer;color:var(--ink)}
+.film a img{width:100%;height:100%;object-fit:cover}
+.film button span,.film a span{position:absolute;left:18px;bottom:18px;display:flex;align-items:center;gap:12px;height:58px;padding:0 24px 0 20px;border-radius:29px;background:var(--sun);font:700 18px/1 var(--body)}
+.film button:hover span,.film a:hover span{background:#ffd158}
+.film button:focus-visible,.film a:focus-visible{outline-offset:-6px;outline-color:var(--sun)}
+.film [hidden]{display:none}
+.reel .film a span{left:auto;right:10px;bottom:10px;height:46px;padding:0 16px 0 14px;gap:9px;font-size:16px}
+
+.me{background:var(--pale);padding-block:clamp(48px,7vw,104px)}
+.me .in{display:grid;gap:28px}
+.me img{width:100%;height:auto;max-width:460px;margin-inline:auto;border-radius:14px}
+.me .in div{display:grid;gap:16px;align-content:center}
+
+.list{padding-block:clamp(56px,8vw,120px)}
+.list .in{display:grid;gap:18px;justify-items:start}
+.list p{font-size:19px;line-height:1.5}
+.curie{background:#0c0c10;color:#fff;padding-block:clamp(44px,6vw,84px)}
+.curie .in{display:grid;gap:32px}
+.curie .top{display:grid;gap:12px}
+.reel{display:grid;gap:28px;align-items:start}
+.shorts{display:grid;align-items:start;scrollbar-width:none;grid-template-columns:220px 220px;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-20px;padding:4px 20px 8px;scroll-padding-inline:20px}
+.shorts figure{scroll-snap-align:start}
+.reel figure{margin:0;display:grid;gap:12px}
+.reel .film{width:100%}
+.reel .wide .film{aspect-ratio:16/9}
+.reel figcaption{font-size:16px;line-height:1.45}
+.reel b{display:block;font:400 21px/1.2 var(--head);margin-bottom:4px}
+.follow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.follow span{flex:1 0 100%;font:400 21px/1.2 var(--head)}
+.follow .btn{min-height:48px;padding:0 22px;font-size:17px}
+.curie .btn{background:#fff;color:#0c0c10}
+.curie .btn:hover{background:#ffd7e2}
+footer{background:var(--ink);color:#f6e3c6;padding:26px 0}
+footer .in{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:600}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+
+@media(max-width:799px){
+ .story .words{display:contents}
+ .story h2{order:-2}
+ .story .film{order:-1}
+ .story .in{gap:16px}
+ .story .film{margin-block:8px}
+}
+@media(min-width:800px){
+ .hero{grid-template-columns:1fr 1fr;min-height:min(92svh,860px)}
+ .hero header{color:var(--ink);text-shadow:none;padding:18px max(32px,(100% - 1160px)/2)}
+ .hero .join{color:#fff;text-shadow:0 1px 8px #2b1207}
+ .view{order:2;height:auto}
+ .say{align-content:center;gap:24px;padding:100px 40px 60px max(32px,(100vw - 1160px)/2)}
+ .say p{font-size:21px}
+ .story .in{grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(40px,8vw,120px)}
+ .ballot .in{grid-template-columns:minmax(0,400px) minmax(0,1fr)}
+ .ballot .film{order:-1}
+ .me .in{grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:clamp(40px,7vw,96px)}
+ .reel{grid-template-columns:minmax(0,1fr) 220px 220px;gap:24px}
+ .shorts{display:contents}
+ .follow span{flex:none;margin-right:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+ <header>
+  <a class="name" href="#top" id="top">Prince Omonu</a>
+  <a class="join" href="/learn">Learn with me</a>
+ </header>
+ <div class="view" role="img" aria-label="A father and son stand in their red earth compound, looking out through an open gate. From The Engineer Farmer.">
+  <video id="opening" muted playsinline preload="none" poster="/img/opening-first.jpg" src="/films/opening.mp4" tabindex="-1" aria-hidden="true"></video>
+ </div>
+ <div class="say">
+  <h1>I share ideas through AI stories.</h1>
+  <p>What I think, what I feel and what I believe is possible, told so you can see it.</p>
+  <a class="btn" href="#stories">Watch the stories</a>
+ </div>
+</div>
+
+<section class="story farmer" id="stories">
+ <div class="in">
+  <div class="words">
+   <h2>The Engineer Farmer</h2>
+   <p class="line">“I took your job. Now you can take your father’s.”</p>
+   <p>AI takes his job, so he goes home to his father’s farm, where half the tomatoes rot before the buyers come. Then he puts that same AI to work.</p>
+   <p class="meta">Watch in 2 min 46 s</p>
+  </div>
+  <div class="film" data-youtube="gzZSMTlmwb0" data-title="The Engineer Farmer">
+   <video playsinline preload="none" poster="/img/farmer-poster.jpg" aria-label="The Engineer Farmer"></video>
+   <button type="button" aria-label="Play The Engineer Farmer"><span><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M0 0l18 10L0 20z" fill="currentColor"/></svg>Play</span></button>
+  </div>
+ </div>
+</section>
+
+<section class="story ballot">
+ <div class="in">
+  <div class="words">
+   <h2>After the Ballot</h2>
+   <p class="line">“Let’s just vote first.”</p>
+   <p>Four friends argue over one plate of chips about leaving, staying and who will fix the country. Then they go out and vote. What does the morning after look like, if it works?</p>
+   <p class="meta">Watch in 5 min 6 s. This is a fictional story.</p>
+  </div>
+  <div class="film" data-youtube="UHzm7HBOr2g" data-title="After the Ballot">
+   <video playsinline preload="none" poster="/img/ballot-poster.jpg" aria-label="After the Ballot"></video>
+   <button type="button" aria-label="Play After the Ballot"><span><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M0 0l18 10L0 20z" fill="currentColor"/></svg>Play</span></button>
+  </div>
+ </div>
+</section>
+
+<section class="me">
+ <div class="in">
+  <img src="/img/portrait.jpg" width="920" height="1380" alt="Prince Omonu in sunglasses and a cream and navy striped knit shirt, against an orange wall" loading="lazy">
+  <div>
+   <h2>I’m Prince. I think out loud in stories.</h2>
+   <p>I have ideas, feelings and opinions about where we’re all going, and I use AI to turn them into stories you can watch.</p>
+   <p>Some show a future I want to live in. Some ask why we aren’t there yet. I make them to show you what’s possible.</p>
+  </div>
+ </div>
+</section>
+
+<section class="curie">
+ <div class="in">
+  <div class="top">
+   <h2>I also run Curie Creative</h2>
+   <p>It’s my studio for short dramas, made for your phone.</p>
+  </div>
+  <div class="reel">
+   <figure class="wide">
+    <div class="film" data-youtube="1tgnVXDb8Yw" data-title="The Last Heir"><a href="https://www.youtube.com/watch?v=1tgnVXDb8Yw" target="_blank" rel="noopener" aria-label="Play The Last Heir"><img src="/img/curie-last-heir.jpg" width="1280" height="720" alt="" loading="lazy"><span><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M0 0l18 10L0 20z" fill="currentColor"/></svg>Play</span></a></div>
+    <figcaption><b>The Last Heir</b>In a kingdom where magic is punished by death, a boy hears a voice inside a bell.</figcaption>
+   </figure>
+   <div class="shorts" tabindex="0" role="group" aria-label="Short comedies">
+   <figure class="tall">
+    <div class="film" data-youtube="8dKc8VUDzXY" data-title="Family dinner"><a href="https://www.youtube.com/watch?v=8dKc8VUDzXY" target="_blank" rel="noopener" aria-label="Play Family dinner"><img src="/img/curie-dinner.jpg" width="494" height="879" alt="" loading="lazy"><span><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M0 0l18 10L0 20z" fill="currentColor"/></svg>Play</span></a></div>
+    <figcaption><b>Family dinner</b>Mum says everyone can speak freely. Dad regrets it.</figcaption>
+   </figure>
+   <figure class="tall">
+    <div class="film" data-youtube="qRkp_fxzd0c" data-title="That answer"><a href="https://www.youtube.com/watch?v=qRkp_fxzd0c" target="_blank" rel="noopener" aria-label="Play That answer"><img src="/img/curie-couple.jpg" width="494" height="879" alt="" loading="lazy"><span><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M0 0l18 10L0 20z" fill="currentColor"/></svg>Play</span></a></div>
+    <figcaption><b>That answer</b>She has questions about his brother. He has one about her sister.</figcaption>
+   </figure>
+   </div>
+  </div>
+  <nav class="follow" aria-label="Follow Curie Creative">
+   <span>Follow Curie Creative</span>
+   <a class="btn" href="https://www.tiktok.com/@curiecreative">TikTok</a>
+   <a class="btn" href="https://www.youtube.com/@curiecreative">YouTube</a>
+   <a class="btn" href="https://www.instagram.com/curiecreative/">Instagram</a>
+  </nav>
+ </div>
+</section>
+
+<section class="list" id="join">
+ <div class="in">
+  <h2>Have an idea of your own?</h2>
+  <p>I’m starting a class on turning ideas into AI stories. Join the waitlist and I’ll reach out to you when it’s ready.</p>
+  <a class="btn" href="/learn">Join the waitlist</a>
+ </div>
+</section>
+
+<footer><div class="in">
+ <span class="name">Prince Omonu</span>
+ <nav aria-label="Follow me">
+  <a href="https://www.tiktok.com/@princeomonu">TikTok</a>
+  <a href="https://www.instagram.com/prince_omonu/">Instagram</a>
+  <a href="https://www.youtube.com/@princeomonu">YouTube</a>
+  <a href="https://www.facebook.com/profile.php?id=100077844587066">Facebook</a>
+ </nav>
+</div></footer>
+
+<script>
+{
+  // The opening shot plays once and rests on the wide view. It stays a still picture for people who save data or turn motion off.
+  const opening = document.getElementById('opening');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+  if (!calm) opening.play().catch(() => {});
+
+  const films = [...document.querySelectorAll('.film')];
+  // On the real site the films play in YouTube's own player, so every watch counts there. The private preview can't load YouTube, so it plays a copy.
+  const real = /(^|\.)princeomonu\.com$|\.vercel\.app$/.test(location.hostname) || window.USE_YOUTUBE;
+  for (const film of films) {
+    if (real) {
+      const player = document.createElement('iframe');
+      player.src = `https://www.youtube.com/embed/${film.dataset.youtube}?playsinline=1&rel=0`;
+      player.title = film.dataset.title;
+      player.loading = 'lazy';
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.allowFullscreen = true;
+      film.replaceChildren(player);
+      continue;
+    }
+    if (!film.querySelector('video')) continue; // Curie's clips open on YouTube in the preview
+    const video = film.querySelector('video'), button = film.querySelector('button');
+    button.onclick = () => {
+      button.hidden = true;
+      video.controls = true;
+      video.play().catch(() => {});
+      video.focus();
+    };
+    video.addEventListener('play', () => films.forEach(f => { const v = f.querySelector('video'); if (v && v !== video) v.pause(); }));
+    video.addEventListener('ended', () => { video.controls = false; button.hidden = false; video.load(); });
+  }
+}
+</script>
+</body>
+</html>

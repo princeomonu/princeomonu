@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn with Prince Omonu</title>
+<meta name="description" content="A class on making AI stories is coming soon. Join the list.">
+<link rel="canonical" href="https://princeomonu.com/learn">
+<meta name="theme-color" content="#f5bd27">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://princeomonu.com/learn">
+<meta property="og:title" content="Learn to turn your ideas into AI stories">
+<meta property="og:description" content="A class on making AI stories is coming soon. Join the waitlist.">
+<meta property="og:image" content="https://princeomonu.com/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#24120a;--head:"Young Serif",Georgia,"Noto Serif",serif;--body:Figtree,system-ui,Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:400 18px/1.5 var(--body);color:var(--fg);background:var(--bg);transition:background-color .5s,color .5s;overflow-x:clip;--bg:#f5bd27;--fg:var(--ink);--btn:var(--ink);--on:#fff}
+body[data-step="1"]{--bg:#fff4d6}
+body[data-step="2"]{--bg:#0d5a3a;--fg:#fff;--btn:#f5bd27;--on:var(--ink)}
+body[data-step="3"]{--bg:#7f3214;--fg:#fff;--btn:#f5bd27;--on:var(--ink)}
+body[data-step="5"]{--bg:#fff4d6}
+form,.top{width:min(720px,100% - 40px);margin-inline:auto}
+.top{position:fixed;inset:0 0 auto;z-index:2;display:flex;justify-content:space-between;align-items:center;height:64px}
+.top a{font:400 20px/1 var(--head);color:inherit;text-decoration:none;display:flex;align-items:center;min-height:44px}
+.top button{background:none;border:0;color:inherit;font:600 17px/1 var(--body);min-height:44px;padding:0 4px;cursor:pointer}
+.bar{position:fixed;z-index:3;inset:0 auto auto 0;height:5px;width:100%;background:var(--btn);transform-origin:0 0;transition:transform .5s}
+form{min-height:100svh;display:grid;align-items:center;padding:80px 0 40px}
+fieldset{grid-area:1/1;border:0;margin:0;padding:0;display:grid;gap:20px;justify-items:start}
+fieldset[hidden]{display:none}
+fieldset.in{animation:in .45s cubic-bezier(.2,.7,.2,1)}
+fieldset.back{animation:back .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(60px)}}
+@keyframes back{from{opacity:0;transform:translateY(-60px)}}
+h1,label{font:400 clamp(33px,7.4vw,54px)/1.08 var(--head);margin:0;text-wrap:balance;overflow-wrap:anywhere;outline:none}
+p{margin:0;max-width:32em;text-wrap:pretty}
+.big{font-size:20px}
+input,textarea{width:100%;border:0;border-bottom:3px solid currentColor;border-radius:0;background:none;color:inherit;font:400 clamp(23px,5vw,32px)/1.35 var(--body);padding:8px 0;outline:none;resize:none}
+input:focus,textarea:focus{border-bottom-width:5px;padding-bottom:6px}
+::placeholder{color:inherit;opacity:.55}
+.kinds{display:flex;flex-wrap:wrap;gap:12px}
+.kinds label{position:relative;font:600 19px/1 var(--body);cursor:pointer}
+.kinds input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
+.kinds span{display:flex;align-items:center;min-height:54px;padding:0 22px;border:2.5px solid currentColor;border-radius:27px;transition:background-color .15s,color .15s}
+.kinds input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.kinds input:focus-visible+span{outline:3px solid currentColor;outline-offset:4px}
+.go{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border:0;border-radius:28px;background:var(--btn);color:var(--on);font:700 19px/1 var(--body);text-decoration:none;cursor:pointer}
+.btn[disabled]{opacity:.6;cursor:default}
+.skip{background:none;border:0;color:inherit;font:600 18px/1 var(--body);text-decoration:underline;text-underline-offset:4px;min-height:48px;padding:0 6px;cursor:pointer;display:inline-flex;align-items:center}
+.err{font-weight:700;min-height:1.5em}
+.trap{position:absolute;left:-9999px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+input:focus-visible,textarea:focus-visible,h1:focus-visible{outline:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-step="0">
+<div class="bar" id="bar"></div>
+<div class="top"><a href="/">Prince Omonu</a><button type="button" id="backBtn" hidden>Back</button></div>
+
+<form id="form" novalidate>
+ <fieldset>
+  <h1 tabindex="-1">Learn to turn your ideas into AI stories.</h1>
+  <p class="big">My class is coming soon. Answer five quick questions and I’ll reach out to you when it’s ready.</p>
+  <div class="go"><button class="btn" type="submit">Join the waitlist</button></div>
+ </fieldset>
+ <fieldset hidden>
+  <label for="name">What’s your name?</label>
+  <input id="name" name="name" autocomplete="name" autocapitalize="words" maxlength="80" enterkeyhint="next" placeholder="Type your name">
+  <p class="err" role="alert"></p>
+  <div class="go"><button class="btn" type="submit">Next</button></div>
+ </fieldset>
+ <fieldset hidden>
+  <label for="email" id="hello">What’s your email?</label>
+  <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="160" enterkeyhint="next" placeholder="you@example.com">
+  <p class="err" role="alert"></p>
+  <div class="go"><button class="btn" type="submit">Next</button></div>
+ </fieldset>
+ <fieldset hidden>
+  <label for="whatsapp">What’s your WhatsApp number?</label>
+  <p>Only if you’d like me to reach you there. Start with your country code, like +234.</p>
+  <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" enterkeyhint="next" placeholder="+234">
+  <p class="err" role="alert"></p>
+  <div class="go"><button class="btn" type="submit">Next</button><button class="skip" type="button" data-skip>Skip this</button></div>
+ </fieldset>
+ <fieldset hidden aria-labelledby="kind">
+  <h1 tabindex="-1" id="kind">What do you want to make?</h1>
+  <p>Pick as many as you like.</p>
+  <div class="kinds">
+   <label><input type="checkbox" name="kinds" value="Anime"><span>Anime</span></label>
+   <label><input type="checkbox" name="kinds" value="AI drama"><span>AI drama</span></label>
+   <label><input type="checkbox" name="kinds" value="AI filmmaking"><span>AI filmmaking</span></label>
+   <label><input type="checkbox" name="kinds" value="Action"><span>Action</span></label>
+   <label><input type="checkbox" name="kinds" value="Sci-fi"><span>Sci-fi</span></label>
+   <label><input type="checkbox" name="kinds" value="Fantasy"><span>Fantasy</span></label>
+   <label><input type="checkbox" name="kinds" value="Something else"><span>Something else</span></label>
+  </div>
+  <p class="err" role="alert"></p>
+  <div class="go"><button class="btn" type="submit">Next</button></div>
+ </fieldset>
+ <fieldset hidden>
+  <label for="idea">What story or idea would you love to make?</label>
+  <textarea id="idea" name="idea" rows="3" maxlength="600" placeholder="A few words is fine"></textarea>
+  <p class="err" role="alert"></p>
+  <div class="go"><button class="btn" type="submit" id="send">Join the waitlist</button></div>
+  <p>I use your details only to contact you about the class and my new stories.</p>
+ </fieldset>
+ <fieldset hidden>
+  <h1 tabindex="-1" id="thanks">You’re on the list.</h1>
+  <p class="big" id="after">I’ll write to you when the class is ready. Until then, there’s always another story to watch.</p>
+  <div class="go"><a class="btn" href="/">Watch my stories</a><a class="skip" href="https://www.tiktok.com/@princeomonu">Follow me on TikTok</a></div>
+ </fieldset>
+ <div class="trap" aria-hidden="true"><input name="website" id="website" tabindex="-1" autocomplete="off" aria-label="Leave this empty"></div>
+</form>
+
+<script>
+{
+  const form = document.getElementById('form'), steps = [...form.querySelectorAll('fieldset')], last = steps.length - 1;
+  const bar = document.getElementById('bar'), backBtn = document.getElementById('backBtn'), send = document.getElementById('send');
+  const el = id => document.getElementById(id), opened = Date.now();
+  // Only the real site can save. Anywhere else, such as the private preview, the form runs but stores nothing.
+  const real = /(^|\.)princeomonu\.com$/.test(location.hostname) || window.JOIN_URL;
+  let at = 0;
+
+  function show(n, back) {
+    steps[at].hidden = true;
+    at = n;
+    const step = steps[at];
+    step.hidden = false;
+    step.className = back ? 'back' : 'in';
+    document.body.dataset.step = at;
+    bar.style.transform = `scaleX(${at / last})`;
+    backBtn.hidden = at === 0 || at === last;
+    (step.querySelector('h1') || step.querySelector('input,textarea')).focus({ preventScroll: true });
+    scrollTo(0, 0);
+  }
+  function fault(n, text) { if (at !== n) show(n, true); steps[n].querySelector('.err').textContent = text; }
+  function check() {
+    const name = el('name').value.trim(), email = el('email').value.trim();
+    if (at === 1) {
+      if (!name) return 'Please type your name.';
+      el('hello').textContent = `Nice to meet you, ${name.split(/\s+/)[0]}. What’s your email?`;
+    }
+    if (at === 2 && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return 'That email doesn’t look right. Check it once more.';
+    const phone = el('whatsapp').value.replace(/\D/g, '');
+    if (at === 3 && phone && phone.length < 8) return 'That number looks short. Fix it, or skip this one.';
+    if (at === 4 && !form.querySelector('[name=kinds]:checked')) return 'Pick at least one.';
+  }
+  async function join() {
+    send.disabled = true; send.textContent = 'Sending…';
+    const answers = new FormData(form), data = Object.fromEntries(answers);
+    data.kinds = answers.getAll('kinds');
+    data.seconds = Math.round((Date.now() - opened) / 1000);
+    try {
+      if (real) {
+        const r = await fetch(window.JOIN_URL || '/api/join', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+        const out = await r.json().catch(() => ({}));
+        if (!out.ok) return fault({ name: 1, email: 2 }[out.field] || 5, out.error || 'That didn’t send. Please try again.');
+      }
+      el('thanks').textContent = `You’re on the list, ${el('name').value.trim().split(/\s+/)[0]}.`;
+      if (!real) el('after').textContent = 'This is the preview, so nothing was saved. On the real site, your details would now be on Prince’s list.';
+      show(last);
+    } catch {
+      fault(5, 'That didn’t send. Check your connection and try again.');
+    } finally {
+      send.disabled = false; send.textContent = 'Join the waitlist';
+    }
+  }
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (at === last || send.disabled) return;
+    const wrong = check();
+    steps[at].querySelector('.err')?.replaceChildren(wrong || '');
+    if (wrong) return steps[at].querySelector('input,textarea').focus();
+    at === last - 1 ? join() : show(at + 1);
+  });
+  form.querySelector('[data-skip]').onclick = () => { el('whatsapp').value = ''; show(at + 1); };
+  backBtn.onclick = () => show(at - 1, true);
+  bar.style.transform = 'scaleX(0)';
+}
+</script>
+</body>
+</html>
