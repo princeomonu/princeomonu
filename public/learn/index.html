@@ -35,7 +35,8 @@ body:not([data-step="0"]) .ideas{opacity:0;visibility:hidden}
 .ideas figure.on{opacity:1}
 .ideas figure::before{content:"";position:absolute;inset:0;background:#120906a8}
 .ideas img{position:absolute;inset:0 0 0 auto;width:min(52vw,80svh);height:100%;object-fit:cover;object-position:50% var(--y);-webkit-mask-image:linear-gradient(90deg,#0000,#000 34%);mask-image:linear-gradient(90deg,#0000,#000 34%)}
-.ideas figcaption{position:absolute;right:var(--side);bottom:16px;font-size:14px;color:#fffd;text-shadow:0 1px 6px #000}
+.ideas figure::after{content:"";position:absolute;inset:0 0 auto;height:170px;background:linear-gradient(#0c0604d1,#0c06048c 45%,#0c060400)}
+.ideas figcaption{z-index:1;position:absolute;right:var(--side);bottom:16px;font-size:14px;color:#fffd;text-shadow:0 1px 6px #000}
 .thought{font:400 clamp(20px,2.3vw,36px)/1.2 var(--head);color:#f5bd27;min-height:1.2em;white-space:nowrap}
 .thought::after{content:"";display:inline-block;width:.09em;height:.95em;margin-left:.12em;vertical-align:-.12em;background:currentColor;animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
