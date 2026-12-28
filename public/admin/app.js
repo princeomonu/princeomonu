@@ -14,6 +14,8 @@
   // The key stays after the # sign, so it is never sent with a page address. It leaves the address bar at once.
   const key = new URLSearchParams(location.hash.slice(1)).get('key');
   if (location.hash) history.replaceState(null, '', location.pathname);
+  // A link opened in a tab that already shows this page only changes the part after #, so load it afresh.
+  addEventListener('hashchange', () => location.reload());
 
   function door(say, link) {
     people = []; el('list').replaceChildren(); el('kinds').replaceChildren();
